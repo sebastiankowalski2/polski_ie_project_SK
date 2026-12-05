@@ -1,0 +1,15 @@
+[project]
+name = "polski-ie"
+version = "0.1.0"
+description = "Pipeline ekstrakcji informacji z polskojęzycznych tekstów: NER, Wikidata NEL/NED, relacje i zdarzenia"
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31", "spacy>=3.7", "stanza>=1.8", "psutil>=5.9", "tqdm>=4.66"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+polski-ie = "src.extract:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

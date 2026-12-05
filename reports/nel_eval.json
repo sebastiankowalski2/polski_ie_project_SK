@@ -1,0 +1,884 @@
+{
+  "n_mentions": 31,
+  "skipped_unannotated": 0,
+  "ner_model": "spacy",
+  "results": {
+    "gold/first": {
+      "n": 31,
+      "accuracy": 0.1935483870967742,
+      "accuracy_non_nil": 0.16,
+      "n_gold_nil": 6,
+      "nil": {
+        "precision": 0.18181818181818182,
+        "recall": 0.3333333333333333,
+        "f1": 0.23529411764705885,
+        "tp": 2,
+        "fp": 9,
+        "fn": 4
+      },
+      "wrong_link_instead_of_nil": 4,
+      "wrong_qid_on_linkable": 12,
+      "n_api_errors": 0,
+      "n_ner_miss": 0,
+      "recall_at_k": {
+        "1": 0.16,
+        "3": 0.16,
+        "5": 0.16,
+        "10": 0.16
+      },
+      "errors": [
+        {
+          "mention": "Krakowie",
+          "gold": "Q31487",
+          "pred": "Q1333748",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q1333748",
+              "Krakovec",
+              "wieś i gmina w Czechach"
+            ],
+            [
+              "Q1026933",
+              "Krakowiec",
+              "osiedle typu miejskiego na Ukrainie"
+            ],
+            [
+              "Q11747857",
+              "Krakowiec-Górki Zachodnie",
+              "dzielnica Gdańska"
+            ]
+          ]
+        },
+        {
+          "mention": "Gdańsku",
+          "gold": "Q1792",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Poznaniu",
+          "gold": "Q268",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Softlab",
+          "gold": null,
+          "pred": "Q2275630",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q2275630",
+              "Softlab",
+              "German software development company"
+            ],
+            [
+              "Q116431655",
+              "Software Engineering Laboratory at the National Technical University of Athens",
+              "laboratory at the National Technical University of Athens"
+            ],
+            [
+              "Q28666775",
+              "SoftLab-NSK",
+              ""
+            ]
+          ]
+        },
+        {
+          "mention": "Krakowie",
+          "gold": "Q31487",
+          "pred": "Q1333748",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q1333748",
+              "Krakovec",
+              "wieś i gmina w Czechach"
+            ],
+            [
+              "Q1026933",
+              "Krakowiec",
+              "osiedle typu miejskiego na Ukrainie"
+            ],
+            [
+              "Q11747857",
+              "Krakowiec-Górki Zachodnie",
+              "dzielnica Gdańska"
+            ]
+          ]
+        },
+        {
+          "mention": "Warszawę",
+          "gold": "Q270",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Cracovia",
+          "gold": null,
+          "pred": "Q31487",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q31487",
+              "Kraków",
+              "miasto w Polsce, stolica województwa małopolskiego i historyczna stolica Małopolski"
+            ],
+            [
+              "Q24074158",
+              "Cracovia",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q279818",
+              "Cracovia",
+              "polski wielosekcyjny klub sportowy"
+            ]
+          ]
+        },
+        {
+          "mention": "Wisłę Płock",
+          "gold": "aid",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Warszawę",
+          "gold": "Q270",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Jaguar",
+          "gold": null,
+          "pred": "Q35694",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q35694",
+              "jaguar amerykański",
+              "gatunek ssaka"
+            ],
+            [
+              "Q30055",
+              "Jaguar Cars",
+              "brytyjski producent samochodów"
+            ],
+            [
+              "Q223237",
+              "SEPECAT Jaguar",
+              "1968 SEPECAT"
+            ]
+          ]
+        },
+        {
+          "mention": "Londynie",
+          "gold": "Q84",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Omega",
+          "gold": "qid",
+          "pred": "Q920241",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q920241",
+              "Omega",
+              "węgierska grupa muzyczna"
+            ],
+            [
+              "Q9890",
+              "omega",
+              "litera alfabetu greckiego: Ωω"
+            ],
+            [
+              "Q659224",
+              "Omega",
+              "szwajcarskie przedsiębiorstwo"
+            ]
+          ]
+        },
+        {
+          "mention": "Szwajcarii",
+          "gold": "Q39",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Niemczech",
+          "gold": "Q183",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Niemiec",
+          "gold": "Q183",
+          "pred": "Q21510017",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q21510017",
+              "Niemiec",
+              "nazwisko"
+            ],
+            [
+              "Q188",
+              "język niemiecki",
+              "język z grupy zachodniej rodziny języków germańskich"
+            ],
+            [
+              "Q16957",
+              "Niemiecka Republika Demokratyczna",
+              "historyczne niemieckie państwo socjalistyczne (1949–1990)"
+            ]
+          ]
+        }
+      ]
+    },
+    "gold/context": {
+      "n": 31,
+      "accuracy": 0.7096774193548387,
+      "accuracy_non_nil": 0.8,
+      "n_gold_nil": 6,
+      "nil": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "tp": 2,
+        "fp": 0,
+        "fn": 4
+      },
+      "wrong_link_instead_of_nil": 4,
+      "wrong_qid_on_linkable": 5,
+      "n_api_errors": 0,
+      "n_ner_miss": 0,
+      "recall_at_k": {
+        "1": 0.8,
+        "3": 0.8,
+        "5": 0.8,
+        "10": 0.84
+      },
+      "errors": [
+        {
+          "mention": "Softlab",
+          "gold": null,
+          "pred": "Q2275630",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q2275630",
+              "Softlab",
+              "German software development company"
+            ],
+            [
+              "Q28666775",
+              "SoftLab-NSK",
+              ""
+            ],
+            [
+              "Q116431655",
+              "Software Engineering Laboratory at the National Technical University of Athens",
+              "laboratory at the National Technical University of Athens"
+            ]
+          ]
+        },
+        {
+          "mention": "Cracovia",
+          "gold": null,
+          "pred": "Q24074158",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q24074158",
+              "Cracovia",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q279818",
+              "Cracovia",
+              "polski wielosekcyjny klub sportowy"
+            ],
+            [
+              "Q3259388",
+              "Cracovia",
+              "polski klub sportowy"
+            ]
+          ]
+        },
+        {
+          "mention": "Wisłę Płock",
+          "gold": "aid",
+          "pred": "Q1475269",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q1475269",
+              "Wisła Płock",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q3042256",
+              "Wisła Płock",
+              "polski klub piłki ręcznej"
+            ],
+            [
+              "Q9375456",
+              "Wisła Płock (piłka nożna) w sezonie 2011/2012",
+              ""
+            ]
+          ]
+        },
+        {
+          "mention": "Jaguar",
+          "gold": null,
+          "pred": "Q30055",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q30055",
+              "Jaguar Cars",
+              "brytyjski producent samochodów"
+            ],
+            [
+              "Q21170490",
+              "Jaguar",
+              "British car marque used by Jaguar Land Rover"
+            ],
+            [
+              "Q775605",
+              "Fender Jaguar",
+              "Electric guitar model made by Fender Musical Instruments"
+            ]
+          ]
+        },
+        {
+          "mention": "Omega",
+          "gold": "qid",
+          "pred": "Q659224",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q659224",
+              "Omega",
+              "szwajcarskie przedsiębiorstwo"
+            ],
+            [
+              "Q920241",
+              "Omega",
+              "węgierska grupa muzyczna"
+            ],
+            [
+              "Q424139",
+              "omega",
+              "cząstka elementarna należąca do hiperonów"
+            ]
+          ]
+        },
+        {
+          "mention": "Berlinie",
+          "gold": "Q64",
+          "pred": "Q821244",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q821244",
+              "Berlin",
+              "city in Coos County, New Hampshire, United States"
+            ],
+            [
+              "Q614184",
+              "Berlin",
+              "miasto w Stanach Zjednoczonych w stanie Maryland"
+            ],
+            [
+              "Q1569850",
+              "Berlin",
+              "city in Green Lake and Waushara counties, Wisconsin, United States"
+            ]
+          ]
+        },
+        {
+          "mention": "Wisła Kraków",
+          "gold": "QID",
+          "pred": "Q190943",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q190943",
+              "Wisła Kraków",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q2367023",
+              "TS Wisła Can-Pack Kraków",
+              "polski klub piłki koszykowej kobiet"
+            ],
+            [
+              "Q28675946",
+              "Wisła Kraków",
+              "polski klub hokeja na lodzie"
+            ]
+          ]
+        },
+        {
+          "mention": "Cracovią",
+          "gold": null,
+          "pred": "Q24074158",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q24074158",
+              "Cracovia",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q279818",
+              "Cracovia",
+              "polski wielosekcyjny klub sportowy"
+            ],
+            [
+              "Q3259388",
+              "Cracovia",
+              "polski klub sportowy"
+            ]
+          ]
+        },
+        {
+          "mention": "Zamościu",
+          "gold": "QID",
+          "pred": "Q145972",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q145972",
+              "Zamość",
+              "miasto w województwie lubelskim, na prawach powiatu"
+            ],
+            [
+              "Q2160215",
+              "Zamość",
+              "gmina wiejska w województwie lubelskim"
+            ],
+            [
+              "Q8065938",
+              "Zamość",
+              "wieś w województwie pomorskim"
+            ]
+          ]
+        }
+      ]
+    },
+    "pipeline/first": {
+      "n": 31,
+      "accuracy": 0.12903225806451613,
+      "accuracy_non_nil": 0.16,
+      "n_gold_nil": 6,
+      "nil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 8,
+        "fn": 6
+      },
+      "wrong_link_instead_of_nil": 6,
+      "wrong_qid_on_linkable": 13,
+      "n_api_errors": 0,
+      "n_ner_miss": 7,
+      "recall_at_k": {
+        "1": 0.16,
+        "3": 0.16,
+        "5": 0.16,
+        "10": 0.16
+      },
+      "errors": [
+        {
+          "mention": "Krakowie",
+          "gold": "Q31487",
+          "pred": "Q1333748",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q1333748",
+              "Krakovec",
+              "wieś i gmina w Czechach"
+            ],
+            [
+              "Q1026933",
+              "Krakowiec",
+              "osiedle typu miejskiego na Ukrainie"
+            ],
+            [
+              "Q11747857",
+              "Krakowiec-Górki Zachodnie",
+              "dzielnica Gdańska"
+            ]
+          ]
+        },
+        {
+          "mention": "Gdańsku",
+          "gold": "Q1792",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Poznaniu",
+          "gold": "Q268",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Krakowie",
+          "gold": "Q31487",
+          "pred": "Q1333748",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q1333748",
+              "Krakovec",
+              "wieś i gmina w Czechach"
+            ],
+            [
+              "Q1026933",
+              "Krakowiec",
+              "osiedle typu miejskiego na Ukrainie"
+            ],
+            [
+              "Q11747857",
+              "Krakowiec-Górki Zachodnie",
+              "dzielnica Gdańska"
+            ]
+          ]
+        },
+        {
+          "mention": "Warszawę",
+          "gold": "Q270",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Warszawę",
+          "gold": "Q270",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Londynie",
+          "gold": "Q84",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Szwajcarii",
+          "gold": "Q39",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Niemczech",
+          "gold": "Q183",
+          "pred": null,
+          "status": "NIL",
+          "reason": "brak wyników wyszukiwania",
+          "top": []
+        },
+        {
+          "mention": "Niemiec",
+          "gold": "Q183",
+          "pred": "Q21510017",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q21510017",
+              "Niemiec",
+              "nazwisko"
+            ],
+            [
+              "Q188",
+              "język niemiecki",
+              "język z grupy zachodniej rodziny języków germańskich"
+            ],
+            [
+              "Q16957",
+              "Niemiecka Republika Demokratyczna",
+              "historyczne niemieckie państwo socjalistyczne (1949–1990)"
+            ]
+          ]
+        },
+        {
+          "mention": "Berlinie",
+          "gold": "Q64",
+          "pred": "Q951892",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q951892",
+              "Berlinia",
+              "genus of plants"
+            ]
+          ]
+        },
+        {
+          "mention": "Polsce",
+          "gold": "Q36",
+          "pred": "Q809",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q809",
+              "język polski",
+              "język zachodniosłowiański z gałęzi lechickiej"
+            ],
+            [
+              "Q19530357",
+              "Polsce",
+              "poem"
+            ]
+          ]
+        },
+        {
+          "mention": "Warszawie",
+          "gold": "Q270",
+          "pred": "Q109064844",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q109064844",
+              "Warszawie",
+              ""
+            ],
+            [
+              "Q6137204",
+              "Warszawie, na Mokotowie",
+              "Warszawie, na Mokotowie"
+            ]
+          ]
+        },
+        {
+          "mention": "Europy",
+          "gold": "Q46",
+          "pred": "Q2226947",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q2226947",
+              "gospodarka Europy",
+              "economy of the continent"
+            ],
+            [
+              "Q458",
+              "Unia Europejska",
+              "gospodarczo-polityczny związek 27 państw europejskich"
+            ],
+            [
+              "Q1396",
+              "europ",
+              "63. pierwiastek chemiczny"
+            ]
+          ]
+        },
+        {
+          "mention": "Wrocławia",
+          "gold": "Q1799",
+          "pred": "Q131579575",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q131579575",
+              "Wrocławianie coraz częściej rezygnują z MPK",
+              "artykuł w Wikinews z 28 grudnia 2024"
+            ],
+            [
+              "Q9378106",
+              "Wrocławianin",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    "pipeline/context": {
+      "n": 31,
+      "accuracy": 0.6451612903225806,
+      "accuracy_non_nil": 0.8,
+      "n_gold_nil": 6,
+      "nil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 6
+      },
+      "wrong_link_instead_of_nil": 6,
+      "wrong_qid_on_linkable": 5,
+      "n_api_errors": 0,
+      "n_ner_miss": 7,
+      "recall_at_k": {
+        "1": 0.8,
+        "3": 0.8,
+        "5": 0.8,
+        "10": 0.84
+      },
+      "errors": [
+        {
+          "mention": "Berlinie",
+          "gold": "Q64",
+          "pred": "Q821244",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q821244",
+              "Berlin",
+              "city in Coos County, New Hampshire, United States"
+            ],
+            [
+              "Q614184",
+              "Berlin",
+              "miasto w Stanach Zjednoczonych w stanie Maryland"
+            ],
+            [
+              "Q1569850",
+              "Berlin",
+              "city in Green Lake and Waushara counties, Wisconsin, United States"
+            ]
+          ]
+        },
+        {
+          "mention": "Wisła Kraków",
+          "gold": "QID",
+          "pred": "Q190943",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q190943",
+              "Wisła Kraków",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q2367023",
+              "TS Wisła Can-Pack Kraków",
+              "polski klub piłki koszykowej kobiet"
+            ],
+            [
+              "Q28675946",
+              "Wisła Kraków",
+              "polski klub hokeja na lodzie"
+            ]
+          ]
+        },
+        {
+          "mention": "Cracovią",
+          "gold": null,
+          "pred": "Q24074158",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q24074158",
+              "Cracovia",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q279818",
+              "Cracovia",
+              "polski wielosekcyjny klub sportowy"
+            ],
+            [
+              "Q3259388",
+              "Cracovia",
+              "polski klub sportowy"
+            ]
+          ]
+        },
+        {
+          "mention": "Zamościu",
+          "gold": "QID",
+          "pred": "Q145972",
+          "status": "LINKED",
+          "reason": null,
+          "top": [
+            [
+              "Q145972",
+              "Zamość",
+              "miasto w województwie lubelskim, na prawach powiatu"
+            ],
+            [
+              "Q2160215",
+              "Zamość",
+              "gmina wiejska w województwie lubelskim"
+            ],
+            [
+              "Q8065938",
+              "Zamość",
+              "wieś w województwie pomorskim"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "api_stats": {
+    "requests": 100,
+    "cache_hits": 154,
+    "retries": 15,
+    "errors": 0
+  }
+}

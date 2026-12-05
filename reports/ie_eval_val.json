@@ -1,0 +1,168 @@
+{
+  "split": "val",
+  "n_docs": 50,
+  "n_gold_events": 12,
+  "n_gold_relations": 4,
+  "sources": {
+    "gold": {
+      "relations": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0
+      },
+      "events": {
+        "detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0
+        },
+        "strict": {
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334,
+          "tp": 10,
+          "fp": 2,
+          "fn": 2
+        },
+        "argument_accuracy": {
+          "organization": 1.0,
+          "target": 1.0,
+          "amount": 1.0,
+          "currency": 1.0,
+          "location": 0.8333333333333334,
+          "date": 1.0,
+          "employees": 1.0
+        },
+        "n_matched": 12
+      },
+      "available": true,
+      "detection_errors": []
+    },
+    "rule": {
+      "relations": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1
+      },
+      "events": {
+        "detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0
+        },
+        "strict": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "tp": 9,
+          "fp": 3,
+          "fn": 3
+        },
+        "argument_accuracy": {
+          "organization": 0.9166666666666666,
+          "target": 0.9166666666666666,
+          "amount": 1.0,
+          "currency": 1.0,
+          "location": 0.9166666666666666,
+          "date": 1.0,
+          "employees": 1.0
+        },
+        "n_matched": 12
+      },
+      "available": true,
+      "detection_errors": []
+    },
+    "spacy+rules": {
+      "relations": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3
+      },
+      "events": {
+        "detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0
+        },
+        "strict": {
+          "precision": 0.5833333333333334,
+          "recall": 0.5833333333333334,
+          "f1": 0.5833333333333334,
+          "tp": 7,
+          "fp": 5,
+          "fn": 5
+        },
+        "argument_accuracy": {
+          "organization": 0.5833333333333334,
+          "target": 0.9166666666666666,
+          "amount": 1.0,
+          "currency": 1.0,
+          "location": 0.8333333333333334,
+          "date": 1.0,
+          "employees": 1.0
+        },
+        "n_matched": 12
+      },
+      "available": true,
+      "detection_errors": []
+    },
+    "stanza+rules": {
+      "relations": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2
+      },
+      "events": {
+        "detection": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 12,
+          "fp": 0,
+          "fn": 0
+        },
+        "strict": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "tp": 8,
+          "fp": 4,
+          "fn": 4
+        },
+        "argument_accuracy": {
+          "organization": 0.8333333333333334,
+          "target": 0.9166666666666666,
+          "amount": 1.0,
+          "currency": 1.0,
+          "location": 0.9166666666666666,
+          "date": 1.0,
+          "employees": 1.0
+        },
+        "n_matched": 12
+      },
+      "available": true,
+      "detection_errors": []
+    }
+  }
+}

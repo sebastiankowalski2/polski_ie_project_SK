@@ -1,0 +1,7 @@
+requests>=2.31
+spacy>=3.7
+stanza>=1.8
+psutil>=5.9
+tqdm>=4.66
+pytest>=8.0
+# opcjonalnie (ekstraktor `transformers`): transformers, torch

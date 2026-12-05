@@ -1,0 +1,451 @@
+# Korpus źródłowy z adnotacjami inline. Format opisany w docs/annotation_guidelines.md
+# Encje: [[TYP|tekst]]. Zdarzenia: @event. Relacje: @rel. Linki: @link mention | QID / NIL / ?
+# Teksty są autorskie (syntetyczne, w stylu prasy i komunikatów); nazwy firm/osób są w większości fikcyjne.
+
+## business
+[[DATE|15 maja 2026 roku]] firma [[ORG|Comarch]] zainwestowała [[MONEY|2 miliony złotych]] w nowe biuro w [[LOC|Krakowie]].
+@event INVESTMENT | zainwestowała | org=Comarch | amount=2000000 PLN | loc=Kraków | date=2026-05-15
+@link Kraków | Q31487
+
+## business
+[[PER|Anna Nowak]] pracuje w [[ORG|Comarch]] od pięciu lat.
+@rel Anna Nowak | pracuje_w | Comarch
+
+## business
+Spółka [[ORG|Zakłady Mięsne Dobrosław]] otworzyła we [[LOC|Wrocławiu]] nowy zakład produkcyjny. Inwestycja kosztowała [[MONEY|18,5 mln zł]], a uruchomienie nastąpiło [[DATE|3 marca 2026 roku]].
+@event OPENING | otworzyła | org=Zakłady Mięsne Dobrosław | loc=Wrocław
+@link Wrocław | Q1799
+@link Zakłady Mięsne Dobrosław | NIL
+
+## business
+[[ORG|Orlen]] ogłosił inwestycję w [[LOC|Gdańsku]] o wartości [[MONEY|5 milionów złotych]].
+@event INVESTMENT | inwestycję | org=Orlen | amount=5000000 PLN | loc=Gdańsk
+@link Gdańsk | Q1792
+
+## business
+Spółka [[ORG|Softlab]] zatrudni w [[LOC|Poznaniu]] 120 nowych programistów w [[DATE|czerwcu 2026 roku]].
+@event HIRING | zatrudni | org=Softlab | loc=Poznań | date=2026-06 | emp=120
+@link Poznań | Q268
+@link Softlab | NIL
+
+## science
+[[ORG|Uniwersytet Jagielloński]] organizuje w [[LOC|Krakowie]] międzynarodową konferencję poświęconą sztucznej inteligencji.
+@link Kraków | Q31487
+
+## economy
+W [[DATE|2025 roku]] przychody grupy [[ORG|Nowak-Bud]] wzrosły o [[PERCENT|12 procent]] i wyniosły [[MONEY|740 mln zł]].
+
+## economy
+[[ORG|Narodowy Bank Polski]] podał, że inflacja w [[DATE|kwietniu 2026 roku]] wyniosła [[PERCENT|4,2%]].
+
+## business
+[[ORG|Agrotech Podlasie]] przejął spółkę [[ORG|Biomax]] za [[MONEY|35 mln euro]].
+@event ACQUISITION | przejął | org=Agrotech Podlasie | target=Biomax | amount=35000000 EUR
+@rel Agrotech Podlasie | przejął | Biomax
+
+## news
+[[PER|Jan Kowalski]] odwiedził [[LOC|Warszawę]] [[DATE|12 marca 2024 roku]].
+@link Warszawa | Q270
+
+## science
+[[ORG|Politechnika Gdańska]] podpisała porozumienie z [[ORG|Gdańskim Parkiem Technologicznym]].
+
+## sport
+Klub [[ORG|Cracovia]] pokonał na własnym stadionie [[ORG|Wisłę Płock]] 2:1, a trener pochwalił zawodników po meczu.
+@link Cracovia | NIL
+@link Wisła Płock | aid
+
+## geo
+Rzeka [[LOC|Wisła]] przepływa przez [[LOC|Kraków]] i [[LOC|Warszawę]].
+@link Wisła | Q548
+@link Kraków | Q31487
+@link Warszawa | Q270
+
+## ambiguity
+Marka [[ORG|Jaguar]] pokazała w [[LOC|Londynie]] koncepcyjny model samochodu elektrycznego.
+@link Jaguar | NIL
+@link Londyn | Q84
+
+## ambiguity
+W lesie nad [[LOC|Amazonką]] zaobserwowano jaguara polującego na kapibary.
+@link Amazonka | Q3783
+
+## ambiguity
+Zegarki [[ORG|Omega]] cieszą się popularnością wśród kolekcjonerów w [[LOC|Szwajcarii]] i w [[LOC|Niemczech]].
+@link Omega | qid
+@link Szwajcaria | Q39
+@link Niemcy | Q183
+
+## ambiguity
+Litera omega kończy alfabet grecki.
+
+## culture
+[[PER|Olga Tokarczuk]] otrzymała literacką Nagrodę Nobla w [[DATE|2019 roku]].
+
+## news
+Minister [[PER|Paweł Dąbrowski]] spotkał się z kanclerzem [[LOC|Niemiec]] w [[LOC|Berlinie]].
+@link Niemcy | Q183
+@link Berlin | Q64
+
+## economy
+[[ORG|Ministerstwo Finansów]] przeznaczy [[MONEY|1,2 mld zł]] na modernizację szkół w województwie małopolskim.
+
+## business
+Firma [[ORG|Kowalski i Synowie]] z siedzibą w [[LOC|Rzeszowie]] zatrudnia obecnie 85 osób.
+@event HIRING | zatrudnia | org=Kowalski i Synowie | emp=85
+@rel Kowalski i Synowie | ma_siedzibę_w | Rzeszów
+
+## business
+Grupa [[ORG|Browar Zielony Dąb]] otworzyła [[DATE|1 września 2025 roku]] nową restaurację w [[LOC|Lublinie]].
+@event OPENING | otworzyła | org=Browar Zielony Dąb | loc=Lublin | date=2025-09-01
+
+## news
+W [[LOC|Katowicach]] odbył się festiwal muzyczny, który przyciągnął ponad 40 tysięcy widzów.
+
+## economy
+Kurs euro wzrósł w czwartek do [[MONEY|4,31 zł]], a złoty osłabił się o [[PERCENT|0,8 proc.]] wobec dolara.
+
+## business
+Dyrektor [[PER|Katarzyna Zielińska]] kieruje oddziałem banku [[ORG|PKO Bank Polski]] w [[LOC|Łodzi]].
+@rel Katarzyna Zielińska | pracuje_w | PKO Bank Polski
+
+## business
+[[ORG|Tauron]] zainwestował [[MONEY|300 milionów złotych]] w farmę wiatrową koło [[LOC|Słupska]] i planuje jej uruchomienie w [[DATE|2027 roku]].
+@event INVESTMENT | zainwestował | org=Tauron | amount=300000000 PLN | loc=Słupsk | date=2027
+
+## science
+Zespół prof. [[PER|Joanny Krawczyk]] z [[ORG|Politechniki Krakowskiej]] opracował nowy czujnik zanieczyszczeń powietrza.
+
+## news
+Policja zatrzymała w [[LOC|Gdyni]] dwóch mężczyzn podejrzanych o kradzież rowerów.
+
+## business
+[[ORG|InPost]] otworzył nowe centrum logistyczne w [[LOC|Poznaniu]] [[DATE|10 lutego 2026 roku]].
+@event OPENING | otworzył | org=InPost | loc=Poznań | date=2026-02-10
+
+## economy
+Stopa bezrobocia w [[LOC|Polsce]] spadła do [[PERCENT|5,1%]], podał [[ORG|Główny Urząd Statystyczny]].
+@link Polska | Q36
+
+## economy
+Ceny mieszkań w [[LOC|Warszawie]] wzrosły w ciągu roku o [[PERCENT|9 procent]].
+@link Warszawa | Q270
+
+## sport
+[[PER|Marcin Wójcik]] przedłużył kontrakt z klubem [[ORG|Lech Poznań]] do [[DATE|czerwca 2028 roku]].
+
+## sport
+Maratończycy z całej [[LOC|Europy]] pobiegli ulicami [[LOC|Wrocławia]].
+@link Europa | Q46
+@link Wrocław | Q1799
+
+## business
+Prezes [[PER|Tomasz Jabłoński]] zapowiedział, że firma [[ORG|Fabryka Okien Panorama]] wybuduje nową halę w [[LOC|Białymstoku]].
+
+## culture
+Wystawa prac [[PER|Wojciecha Brzozowskiego]] będzie otwarta w [[ORG|Muzeum Narodowym]] w [[LOC|Krakowie]] do [[DATE|31 października 2026 roku]].
+
+## news
+Burmistrz [[LOC|Sopotu]] [[PER|Ewa Lis]] otworzyła nową ścieżkę rowerową.
+@event OPENING | otworzyła
+
+## business
+Spółka [[ORG|Greenvolt Energia]] otworzyła w [[LOC|Szczecinie]] biuro, w którym pracuje [[PER|Michał Pawlak]].
+@event OPENING | otworzyła | org=Greenvolt Energia | loc=Szczecin
+@rel Michał Pawlak | pracuje_w | Greenvolt Energia
+
+## economy
+Wartość eksportu z [[LOC|Polski]] do [[LOC|Czech]] wyniosła [[MONEY|12 mld euro]].
+@link Polska | Q36
+
+## business
+Firma [[ORG|Lumina Software]] zainwestowała [[MONEY|500 tys. zł]] w rozwój zespołu w [[LOC|Gliwicach]].
+@event INVESTMENT | zainwestowała | org=Lumina Software | amount=500000 PLN | loc=Gliwice
+@link Lumina Software | NIL
+
+## news
+[[PER|Piotr Wiśniewski]] został wybrany na prezesa [[ORG|Polskiego Związku Szachowego]].
+@rel Piotr Wiśniewski | jest_prezesem | Polski Związek Szachowy
+
+## science
+Naukowcy z [[ORG|Uniwersytetu Warszawskiego]] opublikowali wyniki badań nad bursztynem znalezionym nad [[LOC|Bałtykiem]].
+
+## business
+[[ORG|KGHM]] zainwestuje w [[LOC|Lubinie]] kwotę [[MONEY|2,5 mld zł]] do końca [[DATE|2028 roku]].
+@event INVESTMENT | zainwestuje | org=KGHM | amount=2500000000 PLN | loc=Lubin | date=2028
+
+## news
+Wczoraj w [[LOC|Zakopanem]] spadł pierwszy w tym sezonie śnieg.
+
+## business
+Zarząd firmy [[ORG|Techmasz]] poinformował o zwolnieniu 40 pracowników z zakładu w [[LOC|Tarnowie]].
+
+## economy
+[[ORG|Rada Polityki Pieniężnej]] obniżyła stopy procentowe o [[PERCENT|0,25 pkt proc.]]
+
+## business
+Dnia [[DATE|2 grudnia 2025 roku]] spółka [[ORG|Medicus]] zatrudniła w [[LOC|Opolu]] 30 pielęgniarek.
+@event HIRING | zatrudniła | org=Medicus | loc=Opole | date=2025-12-02 | emp=30
+
+## culture
+Festiwal filmowy w [[LOC|Gdyni]] rozpocznie się [[DATE|15 września 2026 roku]], a bilety kosztują od [[MONEY|35 zł]].
+
+## news
+[[PER|Agnieszka Wójcik]] z [[LOC|Torunia]] wygrała konkurs na najlepszy piernik.
+
+## science
+[[ORG|Instytut Chemii Fizycznej Polskiej Akademii Nauk]] ogłosił nabór na stypendia doktoranckie.
+
+## business
+[[ORG|Allegro]] poinformowało o wzroście sprzedaży o [[PERCENT|8,5%]] w [[DATE|trzecim kwartale 2026 roku]].
+
+## news
+Przedstawiciele [[ORG|Unii Europejskiej]] i [[LOC|Ukrainy]] spotkali się w [[LOC|Brukseli]].
+
+## business
+Koncern [[ORG|Mobilex]] kupił za [[MONEY|1,4 mld złotych]] sieć sklepów [[ORG|Bliżej]].
+@event ACQUISITION | kupił | org=Mobilex | target=Bliżej | amount=1400000000 PLN
+@rel Mobilex | przejął | Bliżej
+
+## economy
+Analitycy banku [[ORG|Pekao]] podnieśli prognozę wzrostu PKB na [[DATE|2026 rok]] do [[PERCENT|3,4%]].
+
+## news
+Autobus linii 52 zderzył się z samochodem na skrzyżowaniu ulic Długiej i Krótkiej w [[LOC|Bydgoszczy]].
+
+## business
+[[PER|Krzysztof Lewandowski]], dyrektor w [[ORG|Grupie Azoty]], zapowiedział nowe inwestycje w [[LOC|Tarnowie]] i [[LOC|Puławach]].
+@event INVESTMENT | inwestycje | org=Grupa Azoty | loc=Tarnów
+@rel Krzysztof Lewandowski | pracuje_w | Grupa Azoty
+
+## sport
+[[ORG|Wisła Kraków]] zagra w sobotę z [[ORG|Cracovią]] w derbach miasta, a bilety zostały wyprzedane.
+@link Wisła Kraków | QID
+@link Cracovia | NIL
+
+## sport
+Kibice [[ORG|Wisły]] zebrali [[MONEY|120 tysięcy złotych]] na nowy sztandar klubu.
+
+## business
+Producent mebli [[ORG|Drewmark]] zainwestuje [[MONEY|8 mln zł]] w nową linię produkcyjną w [[LOC|Kielcach]] w [[DATE|2026 roku]].
+@event INVESTMENT | zainwestuje | org=Drewmark | amount=8000000 PLN | loc=Kielce | date=2026
+
+## news
+W [[LOC|Olsztynie]] otwarto nowy most przez [[LOC|Łynę]].
+
+## science
+Doktor [[PER|Magdalena Szymańska]] z [[ORG|Uniwersytetu Gdańskiego]] bada wpływ hałasu na zdrowie mieszkańców dużych miast.
+
+## economy
+Średnie wynagrodzenie w sektorze przedsiębiorstw wyniosło w [[DATE|maju 2026 roku]] [[MONEY|9 120 zł]], czyli o [[PERCENT|7,3 proc.]] więcej niż rok wcześniej.
+
+## business
+Firma [[ORG|Aqua-Serwis]] otworzy w [[DATE|styczniu 2027 roku]] nowy oddział w [[LOC|Radomiu]].
+@event OPENING | otworzy | org=Aqua-Serwis | loc=Radom | date=2027-01
+
+## news
+Strażacy z [[LOC|Nowego Sącza]] gasili pożar magazynu przez prawie sześć godzin.
+
+## business
+[[PER|Barbara Michalska]] została dyrektorką finansową w [[ORG|Fabryce Okien Panorama]].
+@rel Barbara Michalska | pracuje_w | Fabryka Okien Panorama
+
+## culture
+[[ORG|Stary Teatr]] w [[LOC|Krakowie]] pokaże premierę nowego spektaklu [[DATE|20 listopada 2026 roku]].
+
+## economy
+Rząd planuje podwyższyć podatek o [[PERCENT|2 punkty procentowe]], co może dać budżetowi [[MONEY|3 miliardy złotych]] rocznie.
+
+## news
+Prezydent [[LOC|Gdańska]] spotkał się z mieszkańcami dzielnicy [[LOC|Oliwa]].
+
+## business
+Spółka [[ORG|Eko-Wart]] zainwestowała w [[LOC|Zamościu]] [[MONEY|4 miliony złotych]] w nową sortownię odpadów. Uroczyste otwarcie zaplanowano na [[DATE|5 maja 2026 roku]], a pracę znajdzie tam 45 osób.
+@event INVESTMENT | zainwestowała | org=Eko-Wart | amount=4000000 PLN | loc=Zamość
+@link Zamość | QID
+
+## science
+Badanie przeprowadzone w [[LOC|Poznaniu]] objęło [[PERCENT|68 procent]] studentów pierwszego roku.
+
+## business
+[[ORG|LPP]] otworzyło w [[LOC|Gdańsku]] największy w kraju salon sprzedaży.
+@event OPENING | otworzyło | org=LPP | loc=Gdańsk
+
+## news
+Wojewoda [[PER|Anna Kamińska]] poinformowała o remoncie drogi między [[LOC|Kielcami]] a [[LOC|Krakowem]].
+
+## business
+Szef [[ORG|Biura Podróży Horyzont]], [[PER|Marek Sikora]], zapowiedział loty czarterowe do [[LOC|Grecji]] i [[LOC|Hiszpanii]].
+
+## economy
+[[ORG|Polskie Linie Lotnicze LOT]] przewiozły w [[DATE|2025 roku]] ponad 10 mln pasażerów.
+
+## news
+Wicepremier [[PER|Adam Zieliński]] odwiedził [[LOC|Lublin]] i spotkał się z rektorem [[ORG|Uniwersytetu Marii Curie-Skłodowskiej]].
+
+## business
+Dostawca energii [[ORG|Enea]] zawarł umowę z firmą [[ORG|Solarex]] o wartości [[MONEY|60 mln zł]].
+
+## culture
+Pisarka [[PER|Hanna Malinowska]] podpisywała książki w księgarni przy ulicy Floriańskiej w [[LOC|Krakowie]].
+
+## news
+[[PER|Dariusz Kubiak]] z [[LOC|Chorzowa]] przebiegł [[DATE|1 maja 2026 roku]] półmaraton w czasie poniżej 80 minut.
+
+## business
+Sieć [[ORG|Biedronka]] otworzy w [[DATE|marcu 2027 roku]] pięćdziesiąt nowych sklepów, zatrudniając 600 osób.
+@event OPENING | otworzy | org=Biedronka | date=2027-03
+@event HIRING | zatrudniając | org=Biedronka | date=2027-03 | emp=600
+
+## economy
+Deficyt budżetowy w [[DATE|pierwszym półroczu 2026 roku]] sięgnął [[MONEY|41,6 mld zł]].
+
+## science
+Obserwatorium w [[LOC|Toruniu]] zakupiło nowy teleskop za [[MONEY|900 tys. euro]].
+
+## sport
+Reprezentacja [[LOC|Polski]] pokonała [[LOC|Czechy]] 3:0 w meczu eliminacyjnym rozegranym w [[LOC|Warszawie]].
+
+## business
+[[ORG|Zakłady Azotowe Puławy]] ogłosiły, że [[PER|Ireneusz Pietrzak]] obejmie stanowisko prezesa od [[DATE|1 lutego 2027 roku]].
+
+## news
+Wyspa [[LOC|Wolin]] stała się celem wielu turystów z [[LOC|Niemiec]].
+
+## business
+Firma [[ORG|Nordbud]] z [[LOC|Elbląga]] wygrała przetarg o wartości [[MONEY|27 milionów złotych]].
+
+## economy
+Kurs akcji [[ORG|CD Projekt]] spadł o [[PERCENT|3,2%]] po publikacji wyników finansowych.
+
+## news
+W [[LOC|Szczecinie]] zakończył się kongres lekarzy rodzinnych, w którym wzięło udział [[PER|Wojciech Sadowski]] oraz [[PER|Teresa Borkowska]].
+
+## business
+Hurtownia [[ORG|Panacea]] zainwestowała [[MONEY|6,5 mln zł]] w magazyn pod [[LOC|Łodzią]].
+@event INVESTMENT | zainwestowała | org=Panacea | amount=6500000 PLN | loc=Łódź
+
+## science
+Wyniki badań ogłosił [[ORG|Narodowy Instytut Zdrowia Publicznego]] w [[LOC|Warszawie]].
+
+## news
+W [[DATE|poniedziałek 4 maja 2026 roku]] w [[LOC|Opolu]] odbyła się manifestacja nauczycieli.
+
+## business
+Jak podaje [[ORG|Rzeczpospolita]], firma [[ORG|Ekspres-Trans]] planuje zatrudnić 200 kierowców.
+@event HIRING | zatrudnić | org=Ekspres-Trans | emp=200
+
+## culture
+Orkiestra [[ORG|Sinfonia Varsovia]] zagrała koncert w [[LOC|Lipsku]].
+
+## economy
+Eksport do [[LOC|Wielkiej Brytanii]] wzrósł o [[PERCENT|4 procent]], a import z [[LOC|Chin]] o [[PERCENT|11 procent]].
+
+## business
+[[PER|Natalia Rutkowska]] jest prezeską [[ORG|Fundacji Rozwoju Przedsiębiorczości]].
+@rel Natalia Rutkowska | jest_prezesem | Fundacja Rozwoju Przedsiębiorczości
+
+## news
+Jezioro [[LOC|Śniardwy]] jest największym jeziorem w [[LOC|Polsce]].
+@link Polska | Q36
+
+## business
+Firma [[ORG|Smartfarm]] zainwestowała [[MONEY|1 mln euro]] w oddział w [[LOC|Berlinie]] [[DATE|14 stycznia 2026 roku]].
+@event INVESTMENT | zainwestowała | org=Smartfarm | amount=1000000 EUR | loc=Berlin | date=2026-01-14
+
+## sport
+[[PER|Iga Świątek]] trenuje w [[LOC|Warszawie]] przed turniejem.
+
+## business
+Wiceprezes [[PER|Rafał Ostrowski]] odszedł z [[ORG|Grupy Żywiec]] po dwunastu latach pracy.
+
+## news
+Na lotnisku w [[LOC|Gdańsku]] wylądował samolot z [[LOC|Oslo]].
+
+## economy
+Zadłużenie gospodarstw domowych sięgnęło [[PERCENT|31%]] PKB.
+
+## business
+[[ORG|Boehringer Polska]] zatrudnia w [[LOC|Warszawie]] 150 specjalistów.
+@event HIRING | zatrudnia | org=Boehringer Polska | loc=Warszawa | emp=150
+
+## news
+Uczniowie ze szkoły w [[LOC|Wadowicach]] odwiedzili [[ORG|Sejm]].
+
+## business
+[[ORG|Dino Polska]] otworzyła [[DATE|18 sierpnia 2026 roku]] sklep w [[LOC|Łomży]], a [[PER|Aneta Czarnecka]] została jego kierowniczką.
+@event OPENING | otworzyła | org=Dino Polska | loc=Łomża | date=2026-08-18
+
+## culture
+Wystawa fotografii w [[ORG|Muzeum Śląskim]] w [[LOC|Katowicach]] potrwa do końca [[DATE|2026 roku]].
+
+## economy
+Spółka [[ORG|Fabryka Kabli Ełk]] zanotowała stratę w wysokości [[MONEY|2,3 mln zł]].
+
+## long
+[[DATE|12 czerwca 2026 roku]] zarząd spółki [[ORG|Nordic Pack]] poinformował w komunikacie giełdowym o zakupie działki pod nową fabrykę opakowań. Prezes [[PER|Zofia Brzezińska]] podkreśliła, że zakład powstanie w [[LOC|Kutnie]], a [[ORG|Nordic Pack]] zainwestuje na ten cel [[MONEY|85 milionów złotych]]. Produkcja ma ruszyć w [[DATE|2028 roku]]. Spółka zatrudni około 250 osób. Akcje [[ORG|Nordic Pack]] zyskały po ogłoszeniu informacji [[PERCENT|4,7%]].
+@event INVESTMENT | zainwestuje | org=Nordic Pack | amount=85000000 PLN
+@event HIRING | zatrudni | emp=250
+
+## long
+Na zaproszenie [[ORG|Politechniki Wrocławskiej]] do [[LOC|Wrocławia]] przyjechali przedstawiciele firm z całego regionu. Spotkanie prowadził [[PER|Maciej Olszewski]], a gościem specjalnym był dr [[PER|Elżbieta Pawłowska]] z [[ORG|Uniwersytetu Ekonomicznego]] w [[LOC|Poznaniu]]. Uczestnicy rozmawiali o wdrażaniu automatyzacji w małych zakładach. Organizatorzy przewidują, że kolejna edycja odbędzie się w [[DATE|listopadzie 2026 roku]].
+
+## long
+W ubiegłym tygodniu w [[LOC|Gdyni]] odbyło się posiedzenie rady nadzorczej spółki [[ORG|Baltic Port]]. Członkowie rady, w tym [[PER|Henryk Walczak]] i [[PER|Dorota Jankowska]], zatwierdzili plan rozbudowy terminalu kontenerowego. Koszt przedsięwzięcia oszacowano na [[MONEY|1,1 mld zł]], z czego [[PERCENT|40 procent]] pokryją środki własne. Prace mają się zakończyć do końca [[DATE|2029 roku]].
+
+## long
+[[PER|Karolina Mazurek]] rozpoczęła pracę w [[ORG|Banku Spółdzielczym]] w [[LOC|Kutnie]] w [[DATE|2019 roku]]. Początkowo zajmowała się obsługą klientów indywidualnych, a po trzech latach została kierowniczką oddziału w [[LOC|Łęczycy]]. Dziś odpowiada za całą sieć placówek w regionie. W rozmowie przyznała, że największym wyzwaniem było przekonanie starszych klientów do bankowości mobilnej.
+@rel Karolina Mazurek | pracuje_w | Bank Spółdzielczy
+
+## long
+Firma [[ORG|Solaris Domy]] z [[LOC|Opola]] zakończyła budowę osiedla na [[LOC|Podkarpaciu]]. Inwestycję o wartości [[MONEY|120 mln zł]] sfinansowano częściowo z kredytu udzielonego przez [[ORG|Bank Gospodarstwa Krajowego]]. Pierwsi mieszkańcy wprowadzą się [[DATE|1 lipca 2026 roku]]. Wcześniej, w [[DATE|maju 2025 roku]], deweloper uzyskał pozwolenie na użytkowanie pierwszych budynków.
+
+## long
+Konkurs na najlepszą aplikację edukacyjną wygrał zespół z [[ORG|Politechniki Łódzkiej]]. Jury, któremu przewodniczył prof. [[PER|Stefan Gajewski]], doceniło prostotę interfejsu. Nagrodą było [[MONEY|50 tysięcy złotych]] oraz staż w firmie [[ORG|Edukato]] w [[LOC|Warszawie]]. Zwycięzcy odbiorą nagrody [[DATE|20 października 2026 roku]] podczas gali w [[LOC|Łodzi]].
+
+## long
+Komunikat prasowy: [[ORG|Fabryka Karmy Burek]] wprowadza na rynek nową linię produktów dla psów. Linia obejmuje pięć smaków i będzie dostępna w sklepach od [[DATE|1 marca 2027 roku]]. Cena opakowania wyniesie [[MONEY|24,99 zł]]. Dyrektor handlowy [[PER|Leszek Domański]] zapowiedział, że firma chce zwiększyć sprzedaż o [[PERCENT|15%]] w skali roku.
+
+## long
+Wójt gminy [[LOC|Kobylnica]] [[PER|Arkadiusz Nowicki]] podpisał umowę z firmą [[ORG|Drogbud]] na przebudowę drogi powiatowej. Wartość kontraktu wynosi [[MONEY|7,8 mln zł]], a wykonawca ma do [[DATE|30 września 2026 roku]] zakończyć prace. Mieszkańcy z miejscowości [[LOC|Redzikowo]] od lat zabiegali o remont. Droga połączy gminę z [[LOC|Słupskiem]].
+
+## hard
+Ireneusz Pietrzak i Leszek Domański otworzyli w [[LOC|Chełmie]] pierwszą restaurację sieci [[ORG|Dobre Kęsy]].
+@event OPENING | otworzyli | loc=Chełm
+
+## hard
+Zdaniem [[PER|Aleksandra Frątczaka]] decyzja [[ORG|Sądu Okręgowego]] w [[LOC|Piotrkowie Trybunalskim]] była przedwczesna.
+
+## hard
+[[ORG|Nowy Styl]] oraz [[ORG|Elektrobud]] podpisały list intencyjny dotyczący budowy fabryki w [[LOC|Jaśle]].
+
+## hard
+Cena akcji [[ORG|Kruka]] spadła w piątek o [[PERCENT|1,9%]], a obroty przekroczyły [[MONEY|120 mln zł]].
+
+## hard
+Wczoraj [[PER|Stanisława Wrona]] wróciła z [[LOC|Zakopanego]], gdzie spotkała się z działaczami [[ORG|Tatrzańskiego Ochotniczego Pogotowia Ratunkowego]].
+
+## hard
+Dane [[ORG|Eurostatu]] pokazują, że ceny w [[LOC|Rumunii]] rosną szybciej niż w [[LOC|Bułgarii]].
+
+## hard
+Do [[LOC|Gniezna]] przyjechał [[PER|Bogusław Kaczor]], który reprezentuje [[ORG|Mazowiecką Spółdzielnię Mleczarską]].
+
+## hard
+Fundusz [[ORG|Venture Podlasie]] objął udziały w startupie [[ORG|Cloudwise]] za [[MONEY|3,5 mln zł]].
+
+## hard
+Po meczu z [[ORG|Śląskiem Wrocław]] trener [[PER|Waldemar Sobczak]] przyznał, że drużyna zagrała poniżej oczekiwań.
+
+## hard
+Wiceminister [[PER|Ilona Dudek]] zapowiedziała, że do końca [[DATE|2027 roku]] rząd przeznaczy na koleje [[MONEY|10 mld zł]].
+
+## hard
+Hotel [[ORG|Perła Bałtyku]] w [[LOC|Kołobrzegu]] zatrudnił 40 osób na sezon letni [[DATE|2026 roku]].
+@event HIRING | zatrudnił | org=Perła Bałtyku | date=2026 | emp=40
+
+## hard
+Wspólnie z [[ORG|Politechniką Rzeszowską]] firma [[ORG|Aerotech]] z [[LOC|Mielca]] opracowała dron do inspekcji linii wysokiego napięcia.
+
+## hard
+Sierpień przyniósł rekordowe upały w [[LOC|Lesznie]] i okolicach.

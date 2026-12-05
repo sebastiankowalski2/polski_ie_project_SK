@@ -1,0 +1,1168 @@
+{
+  "split": "test",
+  "n_docs": 75,
+  "models": {
+    "rule": {
+      "available": true,
+      "n_docs": 75,
+      "load_seconds": 2.400018274784088e-06,
+      "process_seconds": 0.012230999767780304,
+      "docs_per_second": 6131.9598907662385,
+      "chars_per_second": 557926.5905945175,
+      "rss_mb_after_load": 20.2109375,
+      "rss_mb_increase_load": 0.0,
+      "core": {
+        "micro": {
+          "precision": 0.9534883720930233,
+          "recall": 0.8424657534246576,
+          "f1": 0.8945454545454546,
+          "tp": 123,
+          "fp": 6,
+          "fn": 23
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.9242424242424242,
+            "recall": 0.9104477611940298,
+            "f1": 0.9172932330827067,
+            "tp": 61,
+            "fp": 5,
+            "fn": 6
+          },
+          "ORG": {
+            "precision": 1.0,
+            "recall": 0.7377049180327869,
+            "f1": 0.8490566037735848,
+            "tp": 45,
+            "fp": 0,
+            "fn": 16
+          },
+          "PER": {
+            "precision": 0.9444444444444444,
+            "recall": 0.9444444444444444,
+            "f1": 0.9444444444444444,
+            "tp": 17,
+            "fp": 1,
+            "fn": 1
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 54,
+          "fp": 0,
+          "fn": 0
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 25,
+            "fp": 0,
+            "fn": 0
+          },
+          "MONEY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "PERCENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "missed": 17,
+          "boundary+type": 4,
+          "boundary": 2
+        },
+        "examples": {
+          "missed": [
+            {
+              "gold": "Agrotech Podlasie",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Wisła",
+              "gold_label": "LOC"
+            },
+            {
+              "gold": "Puławach",
+              "gold_label": "LOC"
+            },
+            {
+              "gold": "Drewmark",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Stary Teatr",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Wolin",
+              "gold_label": "LOC"
+            }
+          ],
+          "boundary+type": [
+            {
+              "pred": "Marka Jaguar",
+              "pred_label": "PER",
+              "gold": "Jaguar",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Fabryce",
+              "pred_label": "LOC",
+              "gold": "Fabryce Okien Panorama",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Polska",
+              "pred_label": "LOC",
+              "gold": "Boehringer Polska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Bałtyku",
+              "pred_label": "LOC",
+              "gold": "Perła Bałtyku",
+              "gold_label": "ORG"
+            }
+          ],
+          "boundary": [
+            {
+              "pred": "Nowego",
+              "pred_label": "LOC",
+              "gold": "Nowego Sącza",
+              "gold_label": "LOC"
+            },
+            {
+              "pred": "Piotrkowie",
+              "pred_label": "LOC",
+              "gold": "Piotrkowie Trybunalskim",
+              "gold_label": "LOC"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {},
+        "examples": {}
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 0.6666666666666666
+        },
+        "business": {
+          "n_docs": 22,
+          "core_f1": 0.9213483146067417
+        },
+        "culture": {
+          "n_docs": 4,
+          "core_f1": 0.9333333333333333
+        },
+        "economy": {
+          "n_docs": 12,
+          "core_f1": 1.0
+        },
+        "geo": {
+          "n_docs": 1,
+          "core_f1": 0.8
+        },
+        "hard": {
+          "n_docs": 9,
+          "core_f1": 0.6666666666666665
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.9411764705882353
+        },
+        "news": {
+          "n_docs": 15,
+          "core_f1": 0.9199999999999999
+        },
+        "science": {
+          "n_docs": 5,
+          "core_f1": 1.0
+        },
+        "sport": {
+          "n_docs": 1,
+          "core_f1": 1.0
+        }
+      }
+    },
+    "spacy": {
+      "available": true,
+      "n_docs": 75,
+      "load_seconds": 6.079338199924678,
+      "process_seconds": 0.26575699960812926,
+      "docs_per_second": 282.212698482414,
+      "chars_per_second": 25677.59272591991,
+      "rss_mb_after_load": 335.06640625,
+      "rss_mb_increase_load": 314.71875,
+      "core": {
+        "micro": {
+          "precision": 0.7575757575757576,
+          "recall": 0.684931506849315,
+          "f1": 0.7194244604316548,
+          "tp": 100,
+          "fp": 32,
+          "fn": 46
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.8615384615384616,
+            "recall": 0.835820895522388,
+            "f1": 0.8484848484848485,
+            "tp": 56,
+            "fp": 9,
+            "fn": 11
+          },
+          "ORG": {
+            "precision": 0.6842105263157895,
+            "recall": 0.4262295081967213,
+            "f1": 0.5252525252525253,
+            "tp": 26,
+            "fp": 12,
+            "fn": 35
+          },
+          "PER": {
+            "precision": 0.6206896551724138,
+            "recall": 1.0,
+            "f1": 0.7659574468085107,
+            "tp": 18,
+            "fp": 11,
+            "fn": 0
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 0.84,
+          "recall": 0.3888888888888889,
+          "f1": 0.5316455696202531,
+          "tp": 21,
+          "fp": 4,
+          "fn": 33
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 0.84,
+            "recall": 0.84,
+            "f1": 0.8399999999999999,
+            "tp": 21,
+            "fp": 4,
+            "fn": 4
+          },
+          "MONEY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 19
+          },
+          "PERCENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 10
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "boundary": 10,
+          "missed": 14,
+          "type": 10,
+          "boundary+type": 6,
+          "spurious": 6
+        },
+        "examples": {
+          "boundary": [
+            {
+              "pred": "Spółka Zakłady Mięsne Dobrosław",
+              "pred_label": "ORG",
+              "gold": "Zakłady Mięsne Dobrosław",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "PKO Bank Polski w Łodzi",
+              "pred_label": "ORG",
+              "gold": "PKO Bank Polski",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Muzeum Narodowym w Krakowie",
+              "pred_label": "ORG",
+              "gold": "Muzeum Narodowym",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Uniwersytetu",
+              "pred_label": "ORG",
+              "gold": "Uniwersytetu Gdańskiego",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Uniwersytetu",
+              "pred_label": "ORG",
+              "gold": "Uniwersytetu Marii Curie-Skłodowskiej",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Narodowy Instytut Zdrowia Publicznego w Warszawie",
+              "pred_label": "ORG",
+              "gold": "Narodowy Instytut Zdrowia Publicznego",
+              "gold_label": "ORG"
+            }
+          ],
+          "missed": [
+            {
+              "gold": "Softlab",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "InPost",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Allegro",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Krakowie",
+              "gold_label": "LOC"
+            },
+            {
+              "gold": "Stary Teatr",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Eko-Wart",
+              "gold_label": "ORG"
+            }
+          ],
+          "type": [
+            {
+              "pred": "Biomax",
+              "pred_label": "PER",
+              "gold": "Biomax",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Agrotech Podlasie",
+              "pred_label": "PER",
+              "gold": "Agrotech Podlasie",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Lumina Software",
+              "pred_label": "PER",
+              "gold": "Lumina Software",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Grupie Azoty",
+              "pred_label": "LOC",
+              "gold": "Grupie Azoty",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Drewmark",
+              "pred_label": "PER",
+              "gold": "Drewmark",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Łynę",
+              "pred_label": "PER",
+              "gold": "Łynę",
+              "gold_label": "LOC"
+            }
+          ],
+          "boundary+type": [
+            {
+              "pred": "Marka Jaguar",
+              "pred_label": "PER",
+              "gold": "Jaguar",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Polska",
+              "pred_label": "LOC",
+              "gold": "Boehringer Polska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Muzeum Śląskim w Katowicach",
+              "pred_label": "LOC",
+              "gold": "Muzeum Śląskim",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Sądu Okręgowego w Piotrkowie Trybunalskim",
+              "pred_label": "ORG",
+              "gold": "Piotrkowie Trybunalskim",
+              "gold_label": "LOC"
+            },
+            {
+              "pred": "Hotel Perła Bałtyku",
+              "pred_label": "LOC",
+              "gold": "Perła Bałtyku",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Rzeszowską",
+              "pred_label": "LOC",
+              "gold": "Politechniką Rzeszowską",
+              "gold_label": "ORG"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "Nobla",
+              "pred_label": "PER"
+            },
+            {
+              "pred": "województwie małopolskim",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "Maratończycy",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "ulic Długiej",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "Leszek Domański",
+              "pred_label": "PER"
+            },
+            {
+              "pred": "Ireneusz Pietrzak",
+              "pred_label": "PER"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {
+          "missed": 30,
+          "boundary": 3,
+          "spurious": 1
+        },
+        "examples": {
+          "missed": [
+            {
+              "gold": "18,5 mln zł",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "5 milionów złotych",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "4,2%",
+              "gold_label": "PERCENT"
+            },
+            {
+              "gold": "35 mln euro",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "1,2 mld zł",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "0,8 proc.",
+              "gold_label": "PERCENT"
+            }
+          ],
+          "boundary": [
+            {
+              "pred": "2026 roku",
+              "pred_label": "DATE",
+              "gold": "trzecim kwartale 2026 roku",
+              "gold_label": "DATE"
+            },
+            {
+              "pred": "2026 roku",
+              "pred_label": "DATE",
+              "gold": "pierwszym półroczu 2026 roku",
+              "gold_label": "DATE"
+            },
+            {
+              "pred": "4 maja 2026 roku",
+              "pred_label": "DATE",
+              "gold": "poniedziałek 4 maja 2026 roku",
+              "gold_label": "DATE"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "Sierpień",
+              "pred_label": "DATE"
+            }
+          ]
+        }
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 0.6666666666666666
+        },
+        "business": {
+          "n_docs": 22,
+          "core_f1": 0.6744186046511628
+        },
+        "culture": {
+          "n_docs": 4,
+          "core_f1": 0.3076923076923077
+        },
+        "economy": {
+          "n_docs": 12,
+          "core_f1": 0.8181818181818182
+        },
+        "geo": {
+          "n_docs": 1,
+          "core_f1": 1.0
+        },
+        "hard": {
+          "n_docs": 9,
+          "core_f1": 0.6190476190476191
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.8484848484848485
+        },
+        "news": {
+          "n_docs": 15,
+          "core_f1": 0.8461538461538461
+        },
+        "science": {
+          "n_docs": 5,
+          "core_f1": 0.6153846153846153
+        },
+        "sport": {
+          "n_docs": 1,
+          "core_f1": 0.8
+        }
+      }
+    },
+    "spacy+rules": {
+      "available": true,
+      "n_docs": 75,
+      "load_seconds": 3.899913281202316e-06,
+      "process_seconds": 0.25275159999728203,
+      "docs_per_second": 296.73402661271587,
+      "chars_per_second": 26998.839968068973,
+      "rss_mb_after_load": 341.21484375,
+      "rss_mb_increase_load": 0.0,
+      "core": {
+        "micro": {
+          "precision": 0.7575757575757576,
+          "recall": 0.684931506849315,
+          "f1": 0.7194244604316548,
+          "tp": 100,
+          "fp": 32,
+          "fn": 46
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.8615384615384616,
+            "recall": 0.835820895522388,
+            "f1": 0.8484848484848485,
+            "tp": 56,
+            "fp": 9,
+            "fn": 11
+          },
+          "ORG": {
+            "precision": 0.6842105263157895,
+            "recall": 0.4262295081967213,
+            "f1": 0.5252525252525253,
+            "tp": 26,
+            "fp": 12,
+            "fn": 35
+          },
+          "PER": {
+            "precision": 0.6206896551724138,
+            "recall": 1.0,
+            "f1": 0.7659574468085107,
+            "tp": 18,
+            "fp": 11,
+            "fn": 0
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 54,
+          "fp": 0,
+          "fn": 0
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 25,
+            "fp": 0,
+            "fn": 0
+          },
+          "MONEY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "PERCENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "boundary": 10,
+          "missed": 14,
+          "type": 10,
+          "boundary+type": 6,
+          "spurious": 6
+        },
+        "examples": {
+          "boundary": [
+            {
+              "pred": "Spółka Zakłady Mięsne Dobrosław",
+              "pred_label": "ORG",
+              "gold": "Zakłady Mięsne Dobrosław",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "PKO Bank Polski w Łodzi",
+              "pred_label": "ORG",
+              "gold": "PKO Bank Polski",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Muzeum Narodowym w Krakowie",
+              "pred_label": "ORG",
+              "gold": "Muzeum Narodowym",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Uniwersytetu",
+              "pred_label": "ORG",
+              "gold": "Uniwersytetu Gdańskiego",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Uniwersytetu",
+              "pred_label": "ORG",
+              "gold": "Uniwersytetu Marii Curie-Skłodowskiej",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Narodowy Instytut Zdrowia Publicznego w Warszawie",
+              "pred_label": "ORG",
+              "gold": "Narodowy Instytut Zdrowia Publicznego",
+              "gold_label": "ORG"
+            }
+          ],
+          "missed": [
+            {
+              "gold": "Softlab",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "InPost",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Allegro",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Krakowie",
+              "gold_label": "LOC"
+            },
+            {
+              "gold": "Stary Teatr",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Eko-Wart",
+              "gold_label": "ORG"
+            }
+          ],
+          "type": [
+            {
+              "pred": "Biomax",
+              "pred_label": "PER",
+              "gold": "Biomax",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Agrotech Podlasie",
+              "pred_label": "PER",
+              "gold": "Agrotech Podlasie",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Lumina Software",
+              "pred_label": "PER",
+              "gold": "Lumina Software",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Grupie Azoty",
+              "pred_label": "LOC",
+              "gold": "Grupie Azoty",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Drewmark",
+              "pred_label": "PER",
+              "gold": "Drewmark",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Łynę",
+              "pred_label": "PER",
+              "gold": "Łynę",
+              "gold_label": "LOC"
+            }
+          ],
+          "boundary+type": [
+            {
+              "pred": "Marka Jaguar",
+              "pred_label": "PER",
+              "gold": "Jaguar",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Polska",
+              "pred_label": "LOC",
+              "gold": "Boehringer Polska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Muzeum Śląskim w Katowicach",
+              "pred_label": "LOC",
+              "gold": "Muzeum Śląskim",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Sądu Okręgowego w Piotrkowie Trybunalskim",
+              "pred_label": "ORG",
+              "gold": "Piotrkowie Trybunalskim",
+              "gold_label": "LOC"
+            },
+            {
+              "pred": "Hotel Perła Bałtyku",
+              "pred_label": "LOC",
+              "gold": "Perła Bałtyku",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Rzeszowską",
+              "pred_label": "LOC",
+              "gold": "Politechniką Rzeszowską",
+              "gold_label": "ORG"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "Nobla",
+              "pred_label": "PER"
+            },
+            {
+              "pred": "województwie małopolskim",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "Maratończycy",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "ulic Długiej",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "Leszek Domański",
+              "pred_label": "PER"
+            },
+            {
+              "pred": "Ireneusz Pietrzak",
+              "pred_label": "PER"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {},
+        "examples": {}
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 0.6666666666666666
+        },
+        "business": {
+          "n_docs": 22,
+          "core_f1": 0.6744186046511628
+        },
+        "culture": {
+          "n_docs": 4,
+          "core_f1": 0.3076923076923077
+        },
+        "economy": {
+          "n_docs": 12,
+          "core_f1": 0.8181818181818182
+        },
+        "geo": {
+          "n_docs": 1,
+          "core_f1": 1.0
+        },
+        "hard": {
+          "n_docs": 9,
+          "core_f1": 0.6190476190476191
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.8484848484848485
+        },
+        "news": {
+          "n_docs": 15,
+          "core_f1": 0.8461538461538461
+        },
+        "science": {
+          "n_docs": 5,
+          "core_f1": 0.6153846153846153
+        },
+        "sport": {
+          "n_docs": 1,
+          "core_f1": 0.8
+        }
+      }
+    },
+    "stanza": {
+      "available": true,
+      "n_docs": 75,
+      "load_seconds": 16.043718999717385,
+      "process_seconds": 36.14851479977369,
+      "docs_per_second": 2.0747740374791146,
+      "chars_per_second": 188.7767737567664,
+      "rss_mb_after_load": 1061.38671875,
+      "rss_mb_increase_load": 719.76171875,
+      "core": {
+        "micro": {
+          "precision": 0.8652482269503546,
+          "recall": 0.8356164383561644,
+          "f1": 0.8501742160278746,
+          "tp": 122,
+          "fp": 19,
+          "fn": 24
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.8923076923076924,
+            "recall": 0.8656716417910447,
+            "f1": 0.8787878787878788,
+            "tp": 58,
+            "fp": 7,
+            "fn": 9
+          },
+          "ORG": {
+            "precision": 0.8214285714285714,
+            "recall": 0.7540983606557377,
+            "f1": 0.7863247863247863,
+            "tp": 46,
+            "fp": 10,
+            "fn": 15
+          },
+          "PER": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526316,
+            "tp": 18,
+            "fp": 2,
+            "fn": 0
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 0.8461538461538461,
+          "recall": 0.4074074074074074,
+          "f1": 0.5499999999999999,
+          "tp": 22,
+          "fp": 4,
+          "fn": 32
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 0.8461538461538461,
+            "recall": 0.88,
+            "f1": 0.8627450980392156,
+            "tp": 22,
+            "fp": 4,
+            "fn": 3
+          },
+          "MONEY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 19
+          },
+          "PERCENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 10
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "boundary": 11,
+          "spurious": 5,
+          "missed": 3,
+          "type": 1,
+          "boundary+type": 2
+        },
+        "examples": {
+          "boundary": [
+            {
+              "pred": "Spółka Zakłady Mięsne Dobrosław",
+              "pred_label": "ORG",
+              "gold": "Zakłady Mięsne Dobrosław",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "PKO Bank Polski w Łodzi",
+              "pred_label": "ORG",
+              "gold": "PKO Bank Polski",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Muzeum Narodowym w Krakowie",
+              "pred_label": "ORG",
+              "gold": "Muzeum Narodowym",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Stary Teatr w Krakowie",
+              "pred_label": "ORG",
+              "gold": "Stary Teatr",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Wyspa Wolin",
+              "pred_label": "LOC",
+              "gold": "Wolin",
+              "gold_label": "LOC"
+            },
+            {
+              "pred": "Narodowy Instytut Zdrowia Publicznego w Warszawie",
+              "pred_label": "ORG",
+              "gold": "Narodowy Instytut Zdrowia Publicznego",
+              "gold_label": "ORG"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "województwie małopolskim",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "Maratończycy",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "ulic Długiej",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "Leszek Domański",
+              "pred_label": "PER"
+            },
+            {
+              "pred": "Ireneusz Pietrzak",
+              "pred_label": "PER"
+            }
+          ],
+          "missed": [
+            {
+              "gold": "CD Projekt",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Nordic Pack",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Nowy Styl",
+              "gold_label": "ORG"
+            }
+          ],
+          "type": [
+            {
+              "pred": "Dobre Kęsy",
+              "pred_label": "LOC",
+              "gold": "Dobre Kęsy",
+              "gold_label": "ORG"
+            }
+          ],
+          "boundary+type": [
+            {
+              "pred": "Sądu Okręgowego w Piotrkowie Trybunalskim",
+              "pred_label": "ORG",
+              "gold": "Piotrkowie Trybunalskim",
+              "gold_label": "LOC"
+            },
+            {
+              "pred": "Hotel Perła Bałtyku",
+              "pred_label": "LOC",
+              "gold": "Perła Bałtyku",
+              "gold_label": "ORG"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {
+          "missed": 29,
+          "boundary": 3,
+          "spurious": 1
+        },
+        "examples": {
+          "missed": [
+            {
+              "gold": "18,5 mln zł",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "5 milionów złotych",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "4,2%",
+              "gold_label": "PERCENT"
+            },
+            {
+              "gold": "35 mln euro",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "1,2 mld zł",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "0,8 proc.",
+              "gold_label": "PERCENT"
+            }
+          ],
+          "boundary": [
+            {
+              "pred": "2026 roku",
+              "pred_label": "DATE",
+              "gold": "trzecim kwartale 2026 roku",
+              "gold_label": "DATE"
+            },
+            {
+              "pred": "2026 roku",
+              "pred_label": "DATE",
+              "gold": "pierwszym półroczu 2026 roku",
+              "gold_label": "DATE"
+            },
+            {
+              "pred": "4 maja 2026 roku",
+              "pred_label": "DATE",
+              "gold": "poniedziałek 4 maja 2026 roku",
+              "gold_label": "DATE"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "Sierpień",
+              "pred_label": "DATE"
+            }
+          ]
+        }
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 1.0
+        },
+        "business": {
+          "n_docs": 22,
+          "core_f1": 0.945054945054945
+        },
+        "culture": {
+          "n_docs": 4,
+          "core_f1": 0.3076923076923077
+        },
+        "economy": {
+          "n_docs": 12,
+          "core_f1": 0.8181818181818182
+        },
+        "geo": {
+          "n_docs": 1,
+          "core_f1": 1.0
+        },
+        "hard": {
+          "n_docs": 9,
+          "core_f1": 0.7272727272727273
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.8823529411764706
+        },
+        "news": {
+          "n_docs": 15,
+          "core_f1": 0.9056603773584906
+        },
+        "science": {
+          "n_docs": 5,
+          "core_f1": 0.7692307692307692
+        },
+        "sport": {
+          "n_docs": 1,
+          "core_f1": 0.8
+        }
+      }
+    }
+  }
+}

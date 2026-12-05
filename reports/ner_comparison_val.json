@@ -1,0 +1,1013 @@
+{
+  "split": "val",
+  "n_docs": 50,
+  "models": {
+    "rule": {
+      "available": true,
+      "n_docs": 50,
+      "load_seconds": 2.600252628326416e-06,
+      "process_seconds": 0.010379599872976542,
+      "docs_per_second": 4817.141374608844,
+      "chars_per_second": 489614.2493152429,
+      "rss_mb_after_load": 19.92578125,
+      "rss_mb_increase_load": 0.0,
+      "core": {
+        "micro": {
+          "precision": 0.9368421052631579,
+          "recall": 0.8317757009345794,
+          "f1": 0.8811881188118812,
+          "tp": 89,
+          "fp": 6,
+          "fn": 18
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.8775510204081632,
+            "recall": 1.0,
+            "f1": 0.9347826086956522,
+            "tp": 43,
+            "fp": 6,
+            "fn": 0
+          },
+          "ORG": {
+            "precision": 1.0,
+            "recall": 0.725,
+            "f1": 0.8405797101449275,
+            "tp": 29,
+            "fp": 0,
+            "fn": 11
+          },
+          "PER": {
+            "precision": 1.0,
+            "recall": 0.7083333333333334,
+            "f1": 0.8292682926829268,
+            "tp": 17,
+            "fp": 0,
+            "fn": 7
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 42,
+          "fp": 0,
+          "fn": 0
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "MONEY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "PERCENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "boundary+type": 5,
+          "missed": 13,
+          "type": 1
+        },
+        "examples": {
+          "boundary+type": [
+            {
+              "pred": "Gdańskim",
+              "pred_label": "LOC",
+              "gold": "Gdańskim Parkiem Technologicznym",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Kraków",
+              "pred_label": "LOC",
+              "gold": "Wisła Kraków",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Polska",
+              "pred_label": "LOC",
+              "gold": "Dino Polska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Wrocław",
+              "pred_label": "LOC",
+              "gold": "Śląskiem Wrocław",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Śląskiem",
+              "pred_label": "LOC",
+              "gold": "Śląskiem Wrocław",
+              "gold_label": "ORG"
+            }
+          ],
+          "missed": [
+            {
+              "gold": "Wisłę Płock",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Omega",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Bliżej",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Wisły",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Ireneusz Pietrzak",
+              "gold_label": "PER"
+            },
+            {
+              "gold": "Iga Świątek",
+              "gold_label": "PER"
+            }
+          ],
+          "type": [
+            {
+              "pred": "Cracovią",
+              "pred_label": "LOC",
+              "gold": "Cracovią",
+              "gold_label": "ORG"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {},
+        "examples": {}
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 0.8
+        },
+        "business": {
+          "n_docs": 15,
+          "core_f1": 0.923076923076923
+        },
+        "culture": {
+          "n_docs": 3,
+          "core_f1": 1.0
+        },
+        "economy": {
+          "n_docs": 5,
+          "core_f1": 1.0
+        },
+        "hard": {
+          "n_docs": 4,
+          "core_f1": 0.36363636363636365
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.9375
+        },
+        "news": {
+          "n_docs": 7,
+          "core_f1": 1.0
+        },
+        "science": {
+          "n_docs": 4,
+          "core_f1": 0.875
+        },
+        "sport": {
+          "n_docs": 6,
+          "core_f1": 0.6666666666666666
+        }
+      }
+    },
+    "spacy": {
+      "available": true,
+      "n_docs": 50,
+      "load_seconds": 6.162675499916077,
+      "process_seconds": 0.1932647000066936,
+      "docs_per_second": 258.7125325952866,
+      "chars_per_second": 26295.541812984928,
+      "rss_mb_after_load": 335.53125,
+      "rss_mb_increase_load": 315.49609375,
+      "core": {
+        "micro": {
+          "precision": 0.819047619047619,
+          "recall": 0.8037383177570093,
+          "f1": 0.8113207547169811,
+          "tp": 86,
+          "fp": 19,
+          "fn": 21
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9302325581395349,
+            "f1": 0.9090909090909092,
+            "tp": 40,
+            "fp": 5,
+            "fn": 3
+          },
+          "ORG": {
+            "precision": 0.8214285714285714,
+            "recall": 0.575,
+            "f1": 0.676470588235294,
+            "tp": 23,
+            "fp": 5,
+            "fn": 17
+          },
+          "PER": {
+            "precision": 0.71875,
+            "recall": 0.9583333333333334,
+            "f1": 0.8214285714285714,
+            "tp": 23,
+            "fp": 9,
+            "fn": 1
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 0.8947368421052632,
+          "recall": 0.40476190476190477,
+          "f1": 0.5573770491803278,
+          "tp": 17,
+          "fp": 2,
+          "fn": 25
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 0.8947368421052632,
+            "recall": 0.9444444444444444,
+            "f1": 0.918918918918919,
+            "tp": 17,
+            "fp": 2,
+            "fn": 1
+          },
+          "MONEY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15
+          },
+          "PERCENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 9
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "type": 7,
+          "boundary+type": 6,
+          "boundary": 5,
+          "missed": 3,
+          "spurious": 1
+        },
+        "examples": {
+          "type": [
+            {
+              "pred": "Comarch",
+              "pred_label": "PER",
+              "gold": "Comarch",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Lech Poznań",
+              "pred_label": "PER",
+              "gold": "Lech Poznań",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Bliżej",
+              "pred_label": "PER",
+              "gold": "Bliżej",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Czechy",
+              "pred_label": "ORG",
+              "gold": "Czechy",
+              "gold_label": "LOC"
+            },
+            {
+              "pred": "Dino Polska",
+              "pred_label": "PER",
+              "gold": "Dino Polska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Baltic Port",
+              "pred_label": "PER",
+              "gold": "Baltic Port",
+              "gold_label": "ORG"
+            }
+          ],
+          "boundary+type": [
+            {
+              "pred": "Nowak",
+              "pred_label": "PER",
+              "gold": "Nowak-Bud",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Gdańska",
+              "pred_label": "LOC",
+              "gold": "Politechnika Gdańska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Wisłę",
+              "pred_label": "LOC",
+              "gold": "Wisłę Płock",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Kowalski",
+              "pred_label": "PER",
+              "gold": "Kowalski i Synowie",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Synowie",
+              "pred_label": "PER",
+              "gold": "Kowalski i Synowie",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Hurtownia Panacea",
+              "pred_label": "LOC",
+              "gold": "Panacea",
+              "gold_label": "ORG"
+            }
+          ],
+          "boundary": [
+            {
+              "pred": "Klub Cracovia",
+              "pred_label": "ORG",
+              "gold": "Cracovia",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Koncern Mobilex",
+              "pred_label": "ORG",
+              "gold": "Mobilex",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Orkiestra Sinfonia Varsovia",
+              "pred_label": "ORG",
+              "gold": "Sinfonia Varsovia",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Uniwersytetu Ekonomicznego w Poznaniu",
+              "pred_label": "ORG",
+              "gold": "Uniwersytetu Ekonomicznego",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "gminy Kobylnica",
+              "pred_label": "LOC",
+              "gold": "Kobylnica",
+              "gold_label": "LOC"
+            }
+          ],
+          "missed": [
+            {
+              "gold": "Omega",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Tauron",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Iga Świątek",
+              "gold_label": "PER"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "ulicy Floriańskiej",
+              "pred_label": "LOC"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {
+          "missed": 24,
+          "spurious": 1,
+          "boundary": 1
+        },
+        "examples": {
+          "missed": [
+            {
+              "gold": "2 miliony złotych",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "740 mln zł",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "12 procent",
+              "gold_label": "PERCENT"
+            },
+            {
+              "gold": "300 milionów złotych",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "9 procent",
+              "gold_label": "PERCENT"
+            },
+            {
+              "gold": "2,5 mld zł",
+              "gold_label": "MONEY"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "2:1",
+              "pred_label": "DATE"
+            }
+          ],
+          "boundary": [
+            {
+              "pred": "Dnia 2 grudnia 2025 roku",
+              "pred_label": "DATE",
+              "gold": "2 grudnia 2025 roku",
+              "gold_label": "DATE"
+            }
+          ]
+        }
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 0.8
+        },
+        "business": {
+          "n_docs": 15,
+          "core_f1": 0.7941176470588235
+        },
+        "culture": {
+          "n_docs": 3,
+          "core_f1": 0.7272727272727272
+        },
+        "economy": {
+          "n_docs": 5,
+          "core_f1": 0.75
+        },
+        "hard": {
+          "n_docs": 4,
+          "core_f1": 0.8571428571428571
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.787878787878788
+        },
+        "news": {
+          "n_docs": 7,
+          "core_f1": 1.0
+        },
+        "science": {
+          "n_docs": 4,
+          "core_f1": 0.875
+        },
+        "sport": {
+          "n_docs": 6,
+          "core_f1": 0.6086956521739131
+        }
+      }
+    },
+    "spacy+rules": {
+      "available": true,
+      "n_docs": 50,
+      "load_seconds": 4.800036549568176e-06,
+      "process_seconds": 0.1821771003305912,
+      "docs_per_second": 274.4582052808313,
+      "chars_per_second": 27895.931984743693,
+      "rss_mb_after_load": 340.9921875,
+      "rss_mb_increase_load": 0.0,
+      "core": {
+        "micro": {
+          "precision": 0.819047619047619,
+          "recall": 0.8037383177570093,
+          "f1": 0.8113207547169811,
+          "tp": 86,
+          "fp": 19,
+          "fn": 21
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9302325581395349,
+            "f1": 0.9090909090909092,
+            "tp": 40,
+            "fp": 5,
+            "fn": 3
+          },
+          "ORG": {
+            "precision": 0.8214285714285714,
+            "recall": 0.575,
+            "f1": 0.676470588235294,
+            "tp": 23,
+            "fp": 5,
+            "fn": 17
+          },
+          "PER": {
+            "precision": 0.71875,
+            "recall": 0.9583333333333334,
+            "f1": 0.8214285714285714,
+            "tp": 23,
+            "fp": 9,
+            "fn": 1
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 42,
+          "fp": 0,
+          "fn": 0
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "MONEY": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "PERCENT": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 9,
+            "fp": 0,
+            "fn": 0
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "type": 7,
+          "boundary+type": 6,
+          "boundary": 5,
+          "missed": 3,
+          "spurious": 1
+        },
+        "examples": {
+          "type": [
+            {
+              "pred": "Comarch",
+              "pred_label": "PER",
+              "gold": "Comarch",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Lech Poznań",
+              "pred_label": "PER",
+              "gold": "Lech Poznań",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Bliżej",
+              "pred_label": "PER",
+              "gold": "Bliżej",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Czechy",
+              "pred_label": "ORG",
+              "gold": "Czechy",
+              "gold_label": "LOC"
+            },
+            {
+              "pred": "Dino Polska",
+              "pred_label": "PER",
+              "gold": "Dino Polska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Baltic Port",
+              "pred_label": "PER",
+              "gold": "Baltic Port",
+              "gold_label": "ORG"
+            }
+          ],
+          "boundary+type": [
+            {
+              "pred": "Nowak",
+              "pred_label": "PER",
+              "gold": "Nowak-Bud",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Gdańska",
+              "pred_label": "LOC",
+              "gold": "Politechnika Gdańska",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Wisłę",
+              "pred_label": "LOC",
+              "gold": "Wisłę Płock",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Kowalski",
+              "pred_label": "PER",
+              "gold": "Kowalski i Synowie",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Synowie",
+              "pred_label": "PER",
+              "gold": "Kowalski i Synowie",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Hurtownia Panacea",
+              "pred_label": "LOC",
+              "gold": "Panacea",
+              "gold_label": "ORG"
+            }
+          ],
+          "boundary": [
+            {
+              "pred": "Klub Cracovia",
+              "pred_label": "ORG",
+              "gold": "Cracovia",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Koncern Mobilex",
+              "pred_label": "ORG",
+              "gold": "Mobilex",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Orkiestra Sinfonia Varsovia",
+              "pred_label": "ORG",
+              "gold": "Sinfonia Varsovia",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Uniwersytetu Ekonomicznego w Poznaniu",
+              "pred_label": "ORG",
+              "gold": "Uniwersytetu Ekonomicznego",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "gminy Kobylnica",
+              "pred_label": "LOC",
+              "gold": "Kobylnica",
+              "gold_label": "LOC"
+            }
+          ],
+          "missed": [
+            {
+              "gold": "Omega",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Tauron",
+              "gold_label": "ORG"
+            },
+            {
+              "gold": "Iga Świątek",
+              "gold_label": "PER"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "ulicy Floriańskiej",
+              "pred_label": "LOC"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {},
+        "examples": {}
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 0.8
+        },
+        "business": {
+          "n_docs": 15,
+          "core_f1": 0.7941176470588235
+        },
+        "culture": {
+          "n_docs": 3,
+          "core_f1": 0.7272727272727272
+        },
+        "economy": {
+          "n_docs": 5,
+          "core_f1": 0.75
+        },
+        "hard": {
+          "n_docs": 4,
+          "core_f1": 0.8571428571428571
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.787878787878788
+        },
+        "news": {
+          "n_docs": 7,
+          "core_f1": 1.0
+        },
+        "science": {
+          "n_docs": 4,
+          "core_f1": 0.875
+        },
+        "sport": {
+          "n_docs": 6,
+          "core_f1": 0.6086956521739131
+        }
+      }
+    },
+    "stanza": {
+      "available": true,
+      "n_docs": 50,
+      "load_seconds": 16.914786600042135,
+      "process_seconds": 28.19405940035358,
+      "docs_per_second": 1.7734232339516511,
+      "chars_per_second": 180.25073749884584,
+      "rss_mb_after_load": 1060.140625,
+      "rss_mb_increase_load": 719.34375,
+      "core": {
+        "micro": {
+          "precision": 0.9158878504672897,
+          "recall": 0.9158878504672897,
+          "f1": 0.9158878504672897,
+          "tp": 98,
+          "fp": 9,
+          "fn": 9
+        },
+        "per_label": {
+          "LOC": {
+            "precision": 0.9302325581395349,
+            "recall": 0.9302325581395349,
+            "f1": 0.9302325581395349,
+            "tp": 40,
+            "fp": 3,
+            "fn": 3
+          },
+          "ORG": {
+            "precision": 0.8717948717948718,
+            "recall": 0.85,
+            "f1": 0.8607594936708861,
+            "tp": 34,
+            "fp": 5,
+            "fn": 6
+          },
+          "PER": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1": 0.9795918367346939,
+            "tp": 24,
+            "fp": 1,
+            "fn": 0
+          }
+        }
+      },
+      "values": {
+        "micro": {
+          "precision": 0.9444444444444444,
+          "recall": 0.40476190476190477,
+          "f1": 0.5666666666666667,
+          "tp": 17,
+          "fp": 1,
+          "fn": 25
+        },
+        "per_label": {
+          "DATE": {
+            "precision": 0.9444444444444444,
+            "recall": 0.9444444444444444,
+            "f1": 0.9444444444444444,
+            "tp": 17,
+            "fp": 1,
+            "fn": 1
+          },
+          "MONEY": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 15
+          },
+          "PERCENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 9
+          }
+        }
+      },
+      "errors_core": {
+        "counts": {
+          "boundary": 5,
+          "spurious": 2,
+          "boundary+type": 1,
+          "missed": 1,
+          "type": 1
+        },
+        "examples": {
+          "boundary": [
+            {
+              "pred": "Klub Cracovia",
+              "pred_label": "ORG",
+              "gold": "Cracovia",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Hurtownia Panacea",
+              "pred_label": "ORG",
+              "gold": "Panacea",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Orkiestra Sinfonia Varsovia",
+              "pred_label": "ORG",
+              "gold": "Sinfonia Varsovia",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "Uniwersytetu Ekonomicznego w Poznaniu",
+              "pred_label": "ORG",
+              "gold": "Uniwersytetu Ekonomicznego",
+              "gold_label": "ORG"
+            },
+            {
+              "pred": "gminy Kobylnica",
+              "pred_label": "LOC",
+              "gold": "Kobylnica",
+              "gold_label": "LOC"
+            }
+          ],
+          "spurious": [
+            {
+              "pred": "grecki",
+              "pred_label": "LOC"
+            },
+            {
+              "pred": "ulicy Floriańskiej",
+              "pred_label": "LOC"
+            }
+          ],
+          "boundary+type": [
+            {
+              "pred": "Kowalski",
+              "pred_label": "PER",
+              "gold": "Kowalski i Synowie",
+              "gold_label": "ORG"
+            }
+          ],
+          "missed": [
+            {
+              "gold": "Bliżej",
+              "gold_label": "ORG"
+            }
+          ],
+          "type": [
+            {
+              "pred": "Czechy",
+              "pred_label": "ORG",
+              "gold": "Czechy",
+              "gold_label": "LOC"
+            }
+          ]
+        }
+      },
+      "errors_values": {
+        "counts": {
+          "missed": 24,
+          "boundary": 1
+        },
+        "examples": {
+          "missed": [
+            {
+              "gold": "2 miliony złotych",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "740 mln zł",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "12 procent",
+              "gold_label": "PERCENT"
+            },
+            {
+              "gold": "300 milionów złotych",
+              "gold_label": "MONEY"
+            },
+            {
+              "gold": "9 procent",
+              "gold_label": "PERCENT"
+            },
+            {
+              "gold": "2,5 mld zł",
+              "gold_label": "MONEY"
+            }
+          ],
+          "boundary": [
+            {
+              "pred": "Dnia 2 grudnia 2025 roku",
+              "pred_label": "DATE",
+              "gold": "2 grudnia 2025 roku",
+              "gold_label": "DATE"
+            }
+          ]
+        }
+      },
+      "by_domain": {
+        "ambiguity": {
+          "n_docs": 2,
+          "core_f1": 0.8571428571428571
+        },
+        "business": {
+          "n_docs": 15,
+          "core_f1": 0.9253731343283583
+        },
+        "culture": {
+          "n_docs": 3,
+          "core_f1": 0.7272727272727272
+        },
+        "economy": {
+          "n_docs": 5,
+          "core_f1": 1.0
+        },
+        "hard": {
+          "n_docs": 4,
+          "core_f1": 1.0
+        },
+        "long": {
+          "n_docs": 4,
+          "core_f1": 0.8484848484848485
+        },
+        "news": {
+          "n_docs": 7,
+          "core_f1": 1.0
+        },
+        "science": {
+          "n_docs": 4,
+          "core_f1": 1.0
+        },
+        "sport": {
+          "n_docs": 6,
+          "core_f1": 0.8333333333333334
+        }
+      }
+    }
+  }
+}
