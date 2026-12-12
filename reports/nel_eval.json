@@ -1,5 +1,5 @@
 {
-  "gold_sha1": "6f1f3501b864d8940923e9c4d0cc9b5508729d5a",
+  "gold_sha1": "78ef0dee33c66e1f88e2e56d389c50b4b1eb6df7",
   "n_mentions": 31,
   "skipped_unannotated": 0,
   "ner_model": "spacy",
@@ -258,6 +258,153 @@
               "Q16957",
               "Niemiecka Republika Demokratyczna",
               "historyczne niemieckie państwo socjalistyczne (1949–1990)"
+            ]
+          ]
+        }
+      ]
+    },
+    "gold/first_lemma": {
+      "n": 31,
+      "accuracy": 0.8387096774193549,
+      "accuracy_non_nil": 0.8571428571428571,
+      "n_gold_nil": 3,
+      "nil": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "tp": 2,
+        "fp": 0,
+        "fn": 1
+      },
+      "wrong_link_instead_of_nil": 1,
+      "wrong_qid_on_linkable": 4,
+      "n_unlinked_nil_mentions": 0,
+      "n_api_errors": 0,
+      "n_ner_miss": 0,
+      "recall_at_k": {
+        "1": 0.8571428571428571,
+        "3": 0.9642857142857143,
+        "5": 0.9642857142857143,
+        "10": 1.0
+      },
+      "errors": [
+        {
+          "mention": "Softlab",
+          "gold": null,
+          "pred": "Q2275630",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q2275630",
+              "Softlab",
+              "German software development company"
+            ],
+            [
+              "Q116431655",
+              "Software Engineering Laboratory at the National Technical University of Athens",
+              "laboratory at the National Technical University of Athens"
+            ],
+            [
+              "Q28666775",
+              "SoftLab-NSK",
+              ""
+            ]
+          ]
+        },
+        {
+          "mention": "Cracovia",
+          "gold": "Q24074158",
+          "pred": "Q31487",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q31487",
+              "Kraków",
+              "miasto w Polsce, stolica województwa małopolskiego i historyczna stolica Małopolski"
+            ],
+            [
+              "Q24074158",
+              "Cracovia",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q279818",
+              "Cracovia",
+              "polski wielosekcyjny klub sportowy"
+            ]
+          ]
+        },
+        {
+          "mention": "Jaguar",
+          "gold": "Q21170490",
+          "pred": "Q35694",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q35694",
+              "jaguar amerykański",
+              "gatunek ssaka"
+            ],
+            [
+              "Q30055",
+              "Jaguar Cars",
+              "brytyjski producent samochodów"
+            ],
+            [
+              "Q223237",
+              "SEPECAT Jaguar",
+              "1968 SEPECAT"
+            ]
+          ]
+        },
+        {
+          "mention": "Omega",
+          "gold": "Q659224",
+          "pred": "Q920241",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q920241",
+              "Omega",
+              "węgierska grupa muzyczna"
+            ],
+            [
+              "Q9890",
+              "omega",
+              "litera alfabetu greckiego: Ωω"
+            ],
+            [
+              "Q659224",
+              "Omega",
+              "szwajcarskie przedsiębiorstwo"
+            ]
+          ]
+        },
+        {
+          "mention": "Cracovią",
+          "gold": "Q24074158",
+          "pred": "Q31487",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q31487",
+              "Kraków",
+              "miasto w Polsce, stolica województwa małopolskiego i historyczna stolica Małopolski"
+            ],
+            [
+              "Q24074158",
+              "Cracovia",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q279818",
+              "Cracovia",
+              "polski wielosekcyjny klub sportowy"
             ]
           ]
         }
@@ -612,6 +759,57 @@
         }
       ]
     },
+    "pipeline/first_lemma": {
+      "n": 31,
+      "accuracy": 0.7419354838709677,
+      "accuracy_non_nil": 0.8214285714285714,
+      "n_gold_nil": 3,
+      "nil": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "wrong_link_instead_of_nil": 0,
+      "wrong_qid_on_linkable": 1,
+      "n_unlinked_nil_mentions": 3,
+      "n_api_errors": 0,
+      "n_ner_miss": 7,
+      "recall_at_k": {
+        "1": 0.8214285714285714,
+        "3": 0.8571428571428571,
+        "5": 0.8571428571428571,
+        "10": 0.8571428571428571
+      },
+      "errors": [
+        {
+          "mention": "Cracovią",
+          "gold": "Q24074158",
+          "pred": "Q31487",
+          "status": "LINKED",
+          "reason": "pierwszy wynik wyszukiwania",
+          "top": [
+            [
+              "Q31487",
+              "Kraków",
+              "miasto w Polsce, stolica województwa małopolskiego i historyczna stolica Małopolski"
+            ],
+            [
+              "Q24074158",
+              "Cracovia",
+              "polski klub piłki nożnej"
+            ],
+            [
+              "Q279818",
+              "Cracovia",
+              "polski wielosekcyjny klub sportowy"
+            ]
+          ]
+        }
+      ]
+    },
     "pipeline/context": {
       "n": 31,
       "accuracy": 0.7419354838709677,
@@ -665,8 +863,8 @@
     }
   },
   "api_stats": {
-    "requests": 0,
-    "cache_hits": 239,
+    "requests": 1,
+    "cache_hits": 338,
     "retries": 0,
     "errors": 0
   }

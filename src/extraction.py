@@ -8,7 +8,7 @@ Założenia (spójne z docs/annotation_guidelines.md):
 """
 from __future__ import annotations
 import re
-from .normalize import normalize_date, normalize_money, normalize_amount, normalize_percent  # noqa: F401 (re-export)
+from .normalize import normalize_date, normalize_money
 
 # ------------------------------------------------------------------ podział na zdania
 _ABBREV = {"tys", "mln", "mld", "r", "prof", "dr", "ul", "al", "np", "tzw", "proc", "pkt", "godz", "zł", "ok", "im",
@@ -178,7 +178,3 @@ def extract_relations_events(text: str, entities: list[dict]) -> tuple[list[dict
         events.extend(evs)
         relations.extend(_find_relations(text, s0, s1, sent_ents, evs))
     return relations, events
-
-
-def extract_events(text: str, entities: list[dict]):  # zgodność wsteczna
-    return extract_relations_events(text, entities)

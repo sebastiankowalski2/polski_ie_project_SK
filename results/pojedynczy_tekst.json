@@ -1,0 +1,89 @@
+[
+  {
+    "id": "pojedynczy_tekst",
+    "text": "15 maja 2026 roku firma Comarch zainwestowała 2 miliony złotych w nowe biuro w Krakowie. Anna Nowak pracuje w Comarch.",
+    "ner_model": "rule",
+    "entities": [
+      {
+        "text": "15 maja 2026 roku",
+        "label": "DATE",
+        "start": 0,
+        "end": 17,
+        "lemma": null,
+        "qid": null,
+        "link_status": "NOT_LINKED"
+      },
+      {
+        "text": "Comarch",
+        "label": "ORG",
+        "start": 24,
+        "end": 31,
+        "lemma": "Comarch",
+        "qid": null,
+        "link_status": "NOT_LINKED"
+      },
+      {
+        "text": "2 miliony złotych",
+        "label": "MONEY",
+        "start": 46,
+        "end": 63,
+        "lemma": null,
+        "qid": null,
+        "link_status": "NOT_LINKED"
+      },
+      {
+        "text": "Krakowie",
+        "label": "LOC",
+        "start": 79,
+        "end": 87,
+        "lemma": "Kraków",
+        "qid": null,
+        "link_status": "NOT_LINKED"
+      },
+      {
+        "text": "Anna Nowak",
+        "label": "PER",
+        "start": 89,
+        "end": 99,
+        "lemma": "Anna Nowak",
+        "qid": null,
+        "link_status": "NOT_LINKED"
+      },
+      {
+        "text": "Comarch",
+        "label": "ORG",
+        "start": 110,
+        "end": 117,
+        "lemma": "Comarch",
+        "qid": null,
+        "link_status": "NOT_LINKED"
+      }
+    ],
+    "relations": [
+      {
+        "subject": "Anna Nowak",
+        "predicate": "pracuje_w",
+        "object": "Comarch"
+      }
+    ],
+    "events": [
+      {
+        "event_type": "INVESTMENT",
+        "trigger": "zainwestowała",
+        "organization": "Comarch",
+        "amount": 2000000,
+        "currency": "PLN",
+        "location": "Kraków",
+        "date": "2026-05-15",
+        "sentence": [
+          0,
+          88
+        ],
+        "trigger_span": [
+          32,
+          45
+        ]
+      }
+    ]
+  }
+]

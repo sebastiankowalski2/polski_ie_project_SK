@@ -92,8 +92,3 @@ def normalize_percent(value: str) -> float | None:
     if not m: return None
     n = _to_number(m.group(0))
     return float(n) if n is not None else None
-
-
-# --- zgodność wsteczna z pierwszą wersją repozytorium ---
-def normalize_amount(value: str):
-    return normalize_money(value)[0]

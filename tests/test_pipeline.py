@@ -216,3 +216,26 @@ def test_gold_links_have_valid_qids():
     rows = [json.loads(l) for l in (ROOT / "data/nel_gold.jsonl").read_text(encoding="utf-8").splitlines()]
     for r in rows:
         assert r["qid"] is None or re.fullmatch(r"Q[1-9]\d*", r["qid"]), r
+
+
+class BusySession(FakeSession):
+    """Zwraca przejściowy błąd wyszukiwarki Wikidata, a potem poprawne odpowiedzi."""
+    def get(self, url, params, headers=None, timeout=None):
+        self.calls += 1
+        if self.calls <= self.fail_first:
+            return FakeResp({"error": {"code": "cirrussearch-too-busy-error", "info": "Search is currently too busy."}})
+        self.fail_first = 0
+        return FakeSession.get(self, url, params, headers, timeout)
+
+
+def test_retry_on_search_too_busy_error():
+    client = WikidataClient(session=BusySession(fail_first=2), cache_path=None, min_interval=0, sleep=lambda s: None)
+    assert EntityLinker(client, "context").link("Kraków", "LOC", "w Krakowie").qid == "Q31487"
+    assert client.stats["retries"] == 2
+
+
+def test_first_lemma_uses_lemma_and_any_type_disables_type_constraint():
+    assert linker("first_lemma").link("Krakowie", "LOC", "", lemma="Kraków").qid == "Q31487"
+    ctx = "Jaguar polował w dżungli na kapibary, to drapieżny ssak."
+    res = linker().link("Jaguar", "ANY", ctx)
+    assert res.qid == "Q2"                        # bez ograniczenia typu o sensie decyduje kontekst

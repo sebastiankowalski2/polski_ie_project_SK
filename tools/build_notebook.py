@@ -303,6 +303,22 @@ for m, r in res_test.items():
 ''')
 
 md("""
+Przykłady **poprawnie** rozpoznanych jednostek (zgodny typ i dokładne granice) – wielowyrazowych lub w formie odmienionej:
+""")
+
+code('''
+rows = []
+for method in ["rule", "spacy"]:
+    for d, ents in zip(docs_test, get_ner_many([d["text"] for d in docs_test], method)):
+        gold_set = {(e["start"], e["end"], e["label"]) for e in d["entities"]}
+        for e in ents:
+            if e.label in ("PER", "ORG", "LOC") and (e.start, e.end, e.label) in gold_set and (" " in e.text or e.text != (e.lemma or e.text)):
+                rows.append({"model": method, "encja": e.text, "typ": e.label, "forma podstawowa": e.lemma})
+ok = pd.DataFrame(rows).drop_duplicates()
+display(ok.groupby("model").head(8).reset_index(drop=True))
+''')
+
+md("""
 ### 5.4 Wielowyrazowość, odmiana i nazwy spoza słowników – wynik wg domeny
 
 Podzbiór `hard` zawiera teksty bez słów-wskaźników (np. „firma”, „spółka”), z rzadkimi imionami i nazwami spoza słowników – to miejsce, w którym metody oparte na słownikach i wzorcach powinny wypadać najsłabiej.
@@ -349,7 +365,7 @@ Moduł `src/linker.py` realizuje etapy:
 
 Komunikacja z API obejmuje: limit czasu, ponawianie z odczekaniem (HTTP 429/5xx, `maxlag`, `Retry-After`), przerwę między zapytaniami, cache na dysku (`.cache/wikidata.json`), obsługę niepoprawnych odpowiedzi i brakujących danych (encje bez opisu/etykiety w danym języku).
 
-**Dwie strategie** do porównania: `first` (pierwszy wynik wyszukiwania, baseline) i `context` (typ + kontekst + NIL).
+**Trzy strategie** do porównania: `first` (pierwszy wynik wyszukiwania dla formy z tekstu, baseline), `first_lemma` (pierwszy wynik dla formy podstawowej – pozwala oddzielić wpływ lematyzacji od wpływu kontekstu) i `context` (typ + kontekst + NIL).
 """)
 
 code('''
@@ -383,16 +399,44 @@ tests = [
 ]
 if NET:
     rows = []
-    for strategy in ("first", "context"):
+    for strategy in ("first", "first_lemma", "context"):
         lk = EntityLinker(client, strategy)
         for mention, label, ctx in tests:
-            res = lk.link(mention, label, ctx, lemma=None)
+            res = lk.link(mention, label, ctx, lemma={"Wisły": "Wisła"}.get(mention))
             top = res.candidates[0] if res.candidates else {}
             rows.append({"strategia": strategy, "wzmianka": mention, "typ": label, "status": res.status, "QID": res.qid,
                          "etykieta kandydata": (top.get("label") if res.qid else "—"),
                          "opis": (top.get("description") if res.qid else res.reason)})
     client.flush()
     display(pd.DataFrame(rows).sort_values(["wzmianka", "strategia"]))
+else:
+    print("Brak dostępu do Wikidata – komórka pominięta.")
+''')
+
+md("""
+Dla nazw wieloznacznych ten sam napis występuje w innych znaczeniach, także takich, których NER nie oznaczyłby jako PER/ORG/LOC (zwierzę, litera alfabetu). Typ `ANY` oznacza **wzmiankę bez typu** – ograniczenie typu jest wtedy wyłączone i o sensie decyduje kontekst. Pokazuje to działanie sygnału kontekstowego w oderwaniu od typu.
+""")
+
+code('''
+ambiguous = [
+    ("Cracovia", "ORG", "Klub Cracovia pokonał na własnym stadionie Wisłę Płock 2:1."),
+    ("Cracovia", "ANY", "Cracovia to łacińska nazwa miasta nad Wisłą."),
+    ("Omega", "ORG", "Zegarki Omega cieszą się popularnością wśród kolekcjonerów."),
+    ("Omega", "ANY", "Litera omega kończy alfabet grecki."),
+    ("Jaguar", "ORG", "Marka Jaguar pokazała koncepcyjny model samochodu elektrycznego."),
+    ("Jaguar", "ANY", "Jaguar polował w dżungli na kapibary, to drapieżny ssak."),
+]
+if NET:
+    rows = []
+    for strategy in ("first_lemma", "context"):
+        lk = EntityLinker(client, strategy)
+        for mention, label, ctx in ambiguous:
+            res = lk.link(mention, label, ctx)
+            top = res.candidates[0] if res.candidates else {}
+            rows.append({"wzmianka": mention, "typ": label, "kontekst": ctx, "strategia": strategy, "status": res.status, "QID": res.qid,
+                         "wybrany obiekt": (f"{top.get('label')} – {top.get('description')}" if res.qid else res.reason)})
+    client.flush()
+    display(pd.DataFrame(rows).sort_values(["wzmianka", "typ", "strategia"]))
 else:
     print("Brak dostępu do Wikidata – komórka pominięta.")
 ''')
@@ -418,7 +462,7 @@ nel_report = None
 if NET:
     nel_report = {"gold_sha1": gold_fingerprint(), "n_mentions": len(links), "skipped_unannotated": skipped, "ner_model": "spacy", "results": {}}
     for mode in ("gold", "pipeline"):
-        for strategy in ("first", "context"):
+        for strategy in ("first", "first_lemma", "context"):
             nel_report["results"][f"{mode}/{strategy}"] = evaluate(links, EntityLinker(client, strategy), mode, "spacy")
     nel_report["api_stats"] = client.stats; client.flush()
     Path("reports/nel_eval.json").write_text(json.dumps(nel_report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -623,7 +667,7 @@ md("""
 
 **4. Granice i typy.** Modele nie zgadzają się ze zbiorem referencyjnym ani między sobą w wielu przypadkach (tabela błędów, pkt 5.3). Najczęstsze błędy: `boundary` (Stanza, spaCy), `type` (spaCy: ORG→PER) oraz `missed` (reguły).
 
-**5. Czy kontekst poprawia NED?** Patrz tabela w pkt 6.2: strategia `context` w porównaniu z `first`. Baseline `first` zawodzi głównie na odmienionych formach (bez lematu) i na nazwach wieloznacznych (np. „Cracovia” → miasto Kraków, „Jaguar” → zwierzę, „Omega” → zespół muzyczny); `context` dobiera sens zgodny z typem i tematyką zdania.
+**5. Czy kontekst poprawia NED?** Patrz tabela w pkt 6.2: strategia `context` w porównaniu z `first` i `first_lemma`. Baseline `first` zawodzi głównie na odmienionych formach (bez lematu) i na nazwach wieloznacznych; `first_lemma` pokazuje, ile z tej różnicy wynika z samej lematyzacji, a ile z kontekstu i typu (np. „Cracovia” → miasto Kraków, „Jaguar” → zwierzę, „Omega” → zespół muzyczny); `context` dobiera sens zgodny z typem i tematyką zdania.
 
 **6. Kiedy NIL?** Gdy w Wikidata nie ma obiektu (fikcyjne spółki), gdy typ najlepszego kandydata nie zgadza się z typem wzmianki oraz gdy nazwa nie pasuje dokładnie do etykiety/aliasu. Najtrudniejszy przypadek to **inny, istniejący obiekt o tej samej nazwie** (np. „Softlab”) – system go wiąże zamiast zwrócić NIL, co widać w analizie błędów (pkt 6.3).
 

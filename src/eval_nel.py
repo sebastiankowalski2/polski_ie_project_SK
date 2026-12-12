@@ -3,7 +3,7 @@
 Tryby:
   gold     – wzmianki ze złotego standardu (izolowana jakość linkowania)
   pipeline – wzmianki z automatycznego NER; wzmianka niewykryta lub z błędnymi granicami/typem = błąd linkowania
-Strategie: first (baseline) vs context (typ + kontekst + NIL). Zwracane: Accuracy, Recall@k (k=1,3,5,10), metryki NIL.
+Strategie: first (baseline), first_lemma (baseline z lematem), context (typ + kontekst + NIL). Zwracane: Accuracy, Recall@k (k=1,3,5,10), metryki NIL.
 Wpisy `?` w data/nel_gold.jsonl (jeszcze nieoznaczone) są pomijane i raportowane.
 """
 from __future__ import annotations
@@ -71,7 +71,7 @@ def main(argv=None):
     client = WikidataClient(cache_path=a.cache, offline=a.offline)
     report = {"gold_sha1": gold_fingerprint(a.links), "n_mentions": len(links), "skipped_unannotated": skipped, "ner_model": a.ner_model, "results": {}}
     for mode in ("gold", "pipeline"):
-        for strategy in ("first", "context"):
+        for strategy in ("first", "first_lemma", "context"):
             linker = EntityLinker(client, strategy)
             r = evaluate(links, linker, mode, a.ner_model)
             if r["n_api_errors"]:

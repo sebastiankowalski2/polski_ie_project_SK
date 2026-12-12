@@ -32,7 +32,13 @@ def process_many(docs: list[dict], model: str = "rule", linker: EntityLinker | N
     """NER (wsadowo) -> linkowanie -> relacje i zdarzenia. Zwraca rekordy gotowe do eksportu."""
     ner = get_ner_many([d["text"] for d in docs], model)
     results = []
-    for doc, ents in zip(docs, ner):
+    t_start = time.perf_counter()
+    for n, (doc, ents) in enumerate(zip(docs, ner), 1):
+        if linker and n % 5 == 0:
+            linker.client.flush()  # zapis cache co kilka dokumentów, żeby przerwanie nie traciło pobranych danych
+        if linker and (n % 10 == 0 or n == len(docs)):
+            print(f"  [{n}/{len(docs)}] {time.perf_counter() - t_start:.0f} s, zapytań do API: {linker.client.stats['requests']}, "
+                  f"z cache: {linker.client.stats['cache_hits']}", file=sys.stderr, flush=True)
         text = doc["text"]
         entities = [e.to_dict() for e in ents]
         for e in entities:
@@ -80,7 +86,7 @@ def main(argv=None):
     p.add_argument("--output", required=True, help="plik wynikowy .json, .jsonl lub .csv")
     p.add_argument("--model", choices=list(EXTRACTORS), default="rule")
     p.add_argument("--no-link", action="store_true", help="pomiń linkowanie (bez zapytań sieciowych)")
-    p.add_argument("--link-strategy", choices=["first", "context"], default="context")
+    p.add_argument("--link-strategy", choices=["first", "first_lemma", "context"], default="context")
     p.add_argument("--nil-threshold", type=float, default=0.75)
     p.add_argument("--cache", default=".cache/wikidata.json", help="cache odpowiedzi Wikidata ('' = wyłączony)")
     p.add_argument("--offline", action="store_true", help="korzystaj wyłącznie z cache Wikidata")

@@ -2,7 +2,8 @@
 rozróżnianie (NED) na podstawie typu i kontekstu oraz obsługa NIL.
 
 Strategie:
-  first   – baseline: pierwszy wynik wbsearchentities dla powierzchniowej formy wzmianki (NIL tylko gdy brak wyników)
+  first       – baseline: pierwszy wynik wbsearchentities dla powierzchniowej formy wzmianki (NIL tylko gdy brak wyników)
+  first_lemma – j.w., ale zapytanie o formę podstawową (lemat); odróżnia wpływ lematyzacji od wpływu kontekstu
   context – ocena kandydatów: dopasowanie nazwy/aliasów, zgodność typu (P31 + opis), popularność (liczba sitelinks),
             zgodność domeny tematycznej z kontekstem i nakładanie się słów kontekstu z opisem; poniżej progu -> NIL
 Statusy: LINKED, NIL (brak wiarygodnego dopasowania), ERROR (problem z API – to NIE jest NIL).
@@ -17,6 +18,9 @@ import requests
 log = logging.getLogger(__name__)
 API = "https://www.wikidata.org/w/api.php"
 USER_AGENT = "polski-ie-course-project/0.2 (educational; contact: see repository)"
+
+
+RETRYABLE_CODES = {"maxlag", "ratelimited", "cirrussearch-too-busy-error", "readonly"}  # przejściowe błędy serwera
 
 
 class WikidataError(RuntimeError):
@@ -64,7 +68,7 @@ class WikidataClient:
                 data = r.json()
                 if "error" in data:  # np. maxlag – serwer przeciążony
                     code = data["error"].get("code")
-                    if code in ("maxlag", "ratelimited"):
+                    if code in RETRYABLE_CODES or str(code).startswith("internal_api_error"):
                         last_exc = WikidataError(code); self.stats["retries"] += 1; self._sleep(2 ** attempt); continue
                     raise WikidataError(f"błąd API: {data['error']}")
                 self.cache[key] = data
@@ -193,6 +197,8 @@ def _aliases(ent: dict) -> list[str]:
 
 
 def type_match(cand: Candidate, entity_type: str) -> str:
+    """Zgodność typu kandydata z typem z NER. Typ spoza PER/ORG/LOC (np. "ANY") wyłącza ograniczenie typu."""
+    if entity_type not in TYPE_CLASSES: return "unknown"
     own = TYPE_CLASSES.get(entity_type, set())
     others = set().union(*(v for k, v in TYPE_CLASSES.items() if k != entity_type)) if entity_type in TYPE_CLASSES else set()
     p31 = set(cand.instance_of)
@@ -222,7 +228,8 @@ def _string_score(mention_variants: list[str], cand: Candidate) -> float:
 class EntityLinker:
     def __init__(self, client: WikidataClient | None = None, strategy: str = "context", nil_threshold: float = 0.75,
                  limit: int = 10):
-        if strategy not in ("first", "context"): raise ValueError("strategy musi być 'first' albo 'context'")
+        if strategy not in ("first", "first_lemma", "context"):
+            raise ValueError("strategy musi być 'first', 'first_lemma' albo 'context'")
         self.client, self.strategy, self.nil_threshold, self.limit = client or WikidataClient(), strategy, nil_threshold, limit
 
     # --- generowanie kandydatów
@@ -276,8 +283,9 @@ class EntityLinker:
 
     def link(self, mention: str, label: str, context: str = "", lemma: str | None = None) -> LinkResult:
         try:
-            if self.strategy == "first":
-                first = self.client.search(mention, "pl", self.limit)
+            if self.strategy in ("first", "first_lemma"):
+                query = (lemma or mention) if self.strategy == "first_lemma" else mention
+                first = self.client.search(query, "pl", self.limit)
                 if not first: return LinkResult(None, "NIL", [], reason="brak wyników wyszukiwania")
                 cands = [Candidate(i["id"], i.get("label", ""), i.get("description", ""), rank=r) for r, i in enumerate(first)]
                 return LinkResult(first[0]["id"], "LINKED", [c.brief() for c in cands], reason="pierwszy wynik wyszukiwania")
@@ -293,12 +301,3 @@ class EntityLinker:
         if best.string_score < 0.9: return LinkResult(None, "NIL", brief, best.score, "brak dokładnego dopasowania nazwy/aliasu")
         if best.score < self.nil_threshold: return LinkResult(None, "NIL", brief, best.score, "zbyt niska pewność")
         return LinkResult(best.qid, "LINKED", brief, best.score)
-
-
-_DEFAULT: dict[str, EntityLinker] = {}
-
-
-def link_entity(name: str, entity_type: str, context: str = "", strategy: str = "context", lemma: str | None = None) -> LinkResult:
-    """Zgodność wsteczna: linkowanie z domyślnym klientem i cache."""
-    if strategy not in _DEFAULT: _DEFAULT[strategy] = EntityLinker(strategy=strategy)
-    return _DEFAULT[strategy].link(name, entity_type, context, lemma)
