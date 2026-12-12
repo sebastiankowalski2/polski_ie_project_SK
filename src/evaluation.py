@@ -65,17 +65,21 @@ def recall_at_k(gold_qids, candidate_lists, k=5) -> float:
     return sum(g in c[:k] for g, c in pairs) / len(pairs) if pairs else 0.0
 
 
+UNLINKED = {"<NER-MISS>", "<ERROR>"}  # znaczniki: wzmianka niewykryta przez NER / błąd API (to nie jest decyzja NIL ani QID)
+
+
 def linking_report(gold_qids, predicted_qids) -> dict:
     n = len(gold_qids)
     non_nil = [(g, p) for g, p in zip(gold_qids, predicted_qids) if g is not None]
     tp = sum(g is None and p is None for g, p in zip(gold_qids, predicted_qids))       # poprawne NIL
     fp = sum(g is not None and p is None for g, p in zip(gold_qids, predicted_qids))   # niepotrzebne NIL
-    fn = sum(g is None and p is not None for g, p in zip(gold_qids, predicted_qids))   # fałszywe QID zamiast NIL
+    fn = sum(g is None and p is not None and p not in UNLINKED for g, p in zip(gold_qids, predicted_qids))   # fałszywe QID zamiast NIL
     return {"n": n, "accuracy": linking_accuracy(gold_qids, predicted_qids),
             "accuracy_non_nil": sum(g == p for g, p in non_nil) / len(non_nil) if non_nil else 0.0,
             "n_gold_nil": sum(g is None for g in gold_qids), "nil": _prf(tp, fp, fn),
             "wrong_link_instead_of_nil": fn,
-            "wrong_qid_on_linkable": sum(g is not None and p is not None and g != p for g, p in zip(gold_qids, predicted_qids))}
+            "wrong_qid_on_linkable": sum(g is not None and p is not None and p not in UNLINKED and g != p for g, p in zip(gold_qids, predicted_qids)),
+            "n_unlinked_nil_mentions": sum(g is None and p in UNLINKED for g, p in zip(gold_qids, predicted_qids))}
 
 
 # ------------------------------------------------------------------ relacje i zdarzenia

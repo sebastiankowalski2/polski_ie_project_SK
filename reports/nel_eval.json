@@ -1,30 +1,32 @@
 {
+  "gold_sha1": "6f1f3501b864d8940923e9c4d0cc9b5508729d5a",
   "n_mentions": 31,
   "skipped_unannotated": 0,
   "ner_model": "spacy",
   "results": {
     "gold/first": {
       "n": 31,
-      "accuracy": 0.1935483870967742,
-      "accuracy_non_nil": 0.16,
-      "n_gold_nil": 6,
+      "accuracy": 0.25806451612903225,
+      "accuracy_non_nil": 0.21428571428571427,
+      "n_gold_nil": 3,
       "nil": {
         "precision": 0.18181818181818182,
-        "recall": 0.3333333333333333,
-        "f1": 0.23529411764705885,
+        "recall": 0.6666666666666666,
+        "f1": 0.28571428571428575,
         "tp": 2,
         "fp": 9,
-        "fn": 4
+        "fn": 1
       },
-      "wrong_link_instead_of_nil": 4,
-      "wrong_qid_on_linkable": 12,
+      "wrong_link_instead_of_nil": 1,
+      "wrong_qid_on_linkable": 13,
+      "n_unlinked_nil_mentions": 0,
       "n_api_errors": 0,
       "n_ner_miss": 0,
       "recall_at_k": {
-        "1": 0.16,
-        "3": 0.16,
-        "5": 0.16,
-        "10": 0.16
+        "1": 0.21428571428571427,
+        "3": 0.2857142857142857,
+        "5": 0.2857142857142857,
+        "10": 0.32142857142857145
       },
       "errors": [
         {
@@ -125,7 +127,7 @@
         },
         {
           "mention": "Cracovia",
-          "gold": null,
+          "gold": "Q24074158",
           "pred": "Q31487",
           "status": "LINKED",
           "reason": "pierwszy wynik wyszukiwania",
@@ -149,7 +151,7 @@
         },
         {
           "mention": "Wisłę Płock",
-          "gold": "aid",
+          "gold": "Q1475269",
           "pred": null,
           "status": "NIL",
           "reason": "brak wyników wyszukiwania",
@@ -165,7 +167,7 @@
         },
         {
           "mention": "Jaguar",
-          "gold": null,
+          "gold": "Q21170490",
           "pred": "Q35694",
           "status": "LINKED",
           "reason": "pierwszy wynik wyszukiwania",
@@ -197,7 +199,7 @@
         },
         {
           "mention": "Omega",
-          "gold": "qid",
+          "gold": "Q659224",
           "pred": "Q920241",
           "status": "LINKED",
           "reason": "pierwszy wynik wyszukiwania",
@@ -263,26 +265,27 @@
     },
     "gold/context": {
       "n": 31,
-      "accuracy": 0.7096774193548387,
-      "accuracy_non_nil": 0.8,
-      "n_gold_nil": 6,
+      "accuracy": 0.9032258064516129,
+      "accuracy_non_nil": 0.9285714285714286,
+      "n_gold_nil": 3,
       "nil": {
         "precision": 1.0,
-        "recall": 0.3333333333333333,
-        "f1": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
         "tp": 2,
         "fp": 0,
-        "fn": 4
+        "fn": 1
       },
-      "wrong_link_instead_of_nil": 4,
-      "wrong_qid_on_linkable": 5,
+      "wrong_link_instead_of_nil": 1,
+      "wrong_qid_on_linkable": 2,
+      "n_unlinked_nil_mentions": 0,
       "n_api_errors": 0,
       "n_ner_miss": 0,
       "recall_at_k": {
-        "1": 0.8,
-        "3": 0.8,
-        "5": 0.8,
-        "10": 0.84
+        "1": 0.9285714285714286,
+        "3": 0.9642857142857143,
+        "5": 0.9642857142857143,
+        "10": 1.0
       },
       "errors": [
         {
@@ -310,56 +313,8 @@
           ]
         },
         {
-          "mention": "Cracovia",
-          "gold": null,
-          "pred": "Q24074158",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q24074158",
-              "Cracovia",
-              "polski klub piłki nożnej"
-            ],
-            [
-              "Q279818",
-              "Cracovia",
-              "polski wielosekcyjny klub sportowy"
-            ],
-            [
-              "Q3259388",
-              "Cracovia",
-              "polski klub sportowy"
-            ]
-          ]
-        },
-        {
-          "mention": "Wisłę Płock",
-          "gold": "aid",
-          "pred": "Q1475269",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q1475269",
-              "Wisła Płock",
-              "polski klub piłki nożnej"
-            ],
-            [
-              "Q3042256",
-              "Wisła Płock",
-              "polski klub piłki ręcznej"
-            ],
-            [
-              "Q9375456",
-              "Wisła Płock (piłka nożna) w sezonie 2011/2012",
-              ""
-            ]
-          ]
-        },
-        {
           "mention": "Jaguar",
-          "gold": null,
+          "gold": "Q21170490",
           "pred": "Q30055",
           "status": "LINKED",
           "reason": null,
@@ -378,30 +333,6 @@
               "Q775605",
               "Fender Jaguar",
               "Electric guitar model made by Fender Musical Instruments"
-            ]
-          ]
-        },
-        {
-          "mention": "Omega",
-          "gold": "qid",
-          "pred": "Q659224",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q659224",
-              "Omega",
-              "szwajcarskie przedsiębiorstwo"
-            ],
-            [
-              "Q920241",
-              "Omega",
-              "węgierska grupa muzyczna"
-            ],
-            [
-              "Q424139",
-              "omega",
-              "cząstka elementarna należąca do hiperonów"
             ]
           ]
         },
@@ -428,103 +359,32 @@
               "city in Green Lake and Waushara counties, Wisconsin, United States"
             ]
           ]
-        },
-        {
-          "mention": "Wisła Kraków",
-          "gold": "QID",
-          "pred": "Q190943",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q190943",
-              "Wisła Kraków",
-              "polski klub piłki nożnej"
-            ],
-            [
-              "Q2367023",
-              "TS Wisła Can-Pack Kraków",
-              "polski klub piłki koszykowej kobiet"
-            ],
-            [
-              "Q28675946",
-              "Wisła Kraków",
-              "polski klub hokeja na lodzie"
-            ]
-          ]
-        },
-        {
-          "mention": "Cracovią",
-          "gold": null,
-          "pred": "Q24074158",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q24074158",
-              "Cracovia",
-              "polski klub piłki nożnej"
-            ],
-            [
-              "Q279818",
-              "Cracovia",
-              "polski wielosekcyjny klub sportowy"
-            ],
-            [
-              "Q3259388",
-              "Cracovia",
-              "polski klub sportowy"
-            ]
-          ]
-        },
-        {
-          "mention": "Zamościu",
-          "gold": "QID",
-          "pred": "Q145972",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q145972",
-              "Zamość",
-              "miasto w województwie lubelskim, na prawach powiatu"
-            ],
-            [
-              "Q2160215",
-              "Zamość",
-              "gmina wiejska w województwie lubelskim"
-            ],
-            [
-              "Q8065938",
-              "Zamość",
-              "wieś w województwie pomorskim"
-            ]
-          ]
         }
       ]
     },
     "pipeline/first": {
       "n": 31,
-      "accuracy": 0.12903225806451613,
-      "accuracy_non_nil": 0.16,
-      "n_gold_nil": 6,
+      "accuracy": 0.1935483870967742,
+      "accuracy_non_nil": 0.21428571428571427,
+      "n_gold_nil": 3,
       "nil": {
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "tp": 0,
         "fp": 8,
-        "fn": 6
+        "fn": 0
       },
-      "wrong_link_instead_of_nil": 6,
-      "wrong_qid_on_linkable": 13,
+      "wrong_link_instead_of_nil": 0,
+      "wrong_qid_on_linkable": 10,
+      "n_unlinked_nil_mentions": 3,
       "n_api_errors": 0,
       "n_ner_miss": 7,
       "recall_at_k": {
-        "1": 0.16,
-        "3": 0.16,
-        "5": 0.16,
-        "10": 0.16
+        "1": 0.21428571428571427,
+        "3": 0.21428571428571427,
+        "5": 0.21428571428571427,
+        "10": 0.21428571428571427
       },
       "errors": [
         {
@@ -754,26 +614,27 @@
     },
     "pipeline/context": {
       "n": 31,
-      "accuracy": 0.6451612903225806,
-      "accuracy_non_nil": 0.8,
-      "n_gold_nil": 6,
+      "accuracy": 0.7419354838709677,
+      "accuracy_non_nil": 0.8214285714285714,
+      "n_gold_nil": 3,
       "nil": {
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
         "tp": 0,
         "fp": 0,
-        "fn": 6
+        "fn": 0
       },
-      "wrong_link_instead_of_nil": 6,
-      "wrong_qid_on_linkable": 5,
+      "wrong_link_instead_of_nil": 0,
+      "wrong_qid_on_linkable": 1,
+      "n_unlinked_nil_mentions": 3,
       "n_api_errors": 0,
       "n_ner_miss": 7,
       "recall_at_k": {
-        "1": 0.8,
-        "3": 0.8,
-        "5": 0.8,
-        "10": 0.84
+        "1": 0.8214285714285714,
+        "3": 0.8214285714285714,
+        "5": 0.8214285714285714,
+        "10": 0.8571428571428571
       },
       "errors": [
         {
@@ -799,86 +660,14 @@
               "city in Green Lake and Waushara counties, Wisconsin, United States"
             ]
           ]
-        },
-        {
-          "mention": "Wisła Kraków",
-          "gold": "QID",
-          "pred": "Q190943",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q190943",
-              "Wisła Kraków",
-              "polski klub piłki nożnej"
-            ],
-            [
-              "Q2367023",
-              "TS Wisła Can-Pack Kraków",
-              "polski klub piłki koszykowej kobiet"
-            ],
-            [
-              "Q28675946",
-              "Wisła Kraków",
-              "polski klub hokeja na lodzie"
-            ]
-          ]
-        },
-        {
-          "mention": "Cracovią",
-          "gold": null,
-          "pred": "Q24074158",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q24074158",
-              "Cracovia",
-              "polski klub piłki nożnej"
-            ],
-            [
-              "Q279818",
-              "Cracovia",
-              "polski wielosekcyjny klub sportowy"
-            ],
-            [
-              "Q3259388",
-              "Cracovia",
-              "polski klub sportowy"
-            ]
-          ]
-        },
-        {
-          "mention": "Zamościu",
-          "gold": "QID",
-          "pred": "Q145972",
-          "status": "LINKED",
-          "reason": null,
-          "top": [
-            [
-              "Q145972",
-              "Zamość",
-              "miasto w województwie lubelskim, na prawach powiatu"
-            ],
-            [
-              "Q2160215",
-              "Zamość",
-              "gmina wiejska w województwie lubelskim"
-            ],
-            [
-              "Q8065938",
-              "Zamość",
-              "wieś w województwie pomorskim"
-            ]
-          ]
         }
       ]
     }
   },
   "api_stats": {
-    "requests": 100,
-    "cache_hits": 154,
-    "retries": 15,
+    "requests": 0,
+    "cache_hits": 239,
+    "retries": 0,
     "errors": 0
   }
 }

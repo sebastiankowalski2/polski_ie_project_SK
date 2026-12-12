@@ -7,13 +7,18 @@ Strategie: first (baseline) vs context (typ + kontekst + NIL). Zwracane: Accurac
 Wpisy `?` w data/nel_gold.jsonl (jeszcze nieoznaczone) są pomijane i raportowane.
 """
 from __future__ import annotations
-import argparse, json
+import argparse, hashlib, json
 from pathlib import Path
 
 from .evaluation import linking_report, recall_at_k
 from .extraction import entity_lemma
 from .linker import EntityLinker, WikidataClient
 from .ner import get_ner_many, preload
+
+
+def gold_fingerprint(path: str = "data/nel_gold.jsonl") -> str:
+    """Skrót SHA-1 pliku gold – pozwala wykryć wyniki policzone na starej wersji adnotacji."""
+    return hashlib.sha1(Path(path).read_bytes()).hexdigest()
 
 
 def load_links(path: str, split: str):
@@ -64,7 +69,7 @@ def main(argv=None):
     a = p.parse_args(argv)
     links, skipped = load_links(a.links, a.split)
     client = WikidataClient(cache_path=a.cache, offline=a.offline)
-    report = {"n_mentions": len(links), "skipped_unannotated": skipped, "ner_model": a.ner_model, "results": {}}
+    report = {"gold_sha1": gold_fingerprint(a.links), "n_mentions": len(links), "skipped_unannotated": skipped, "ner_model": a.ner_model, "results": {}}
     for mode in ("gold", "pipeline"):
         for strategy in ("first", "context"):
             linker = EntityLinker(client, strategy)

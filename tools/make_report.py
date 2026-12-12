@@ -1,10 +1,11 @@
 """Składa reports/report.md z plików JSON wygenerowanych przez src.compare, src.eval_ie i src.eval_nel.
 Nie wpisuje żadnych liczb ręcznie; brakujące eksperymenty są oznaczane jako „nie uruchomiono”."""
 from __future__ import annotations
-import json
+import json, sys
 from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent / "reports"
+sys.path.insert(0, str(R.parent))
 
 
 def load(name):
@@ -90,6 +91,9 @@ def main():
     nel = load("nel_eval.json")
     out.append("## 3. Linkowanie encji (NEL/NED)\n")
     if nel:
+        from src.eval_nel import gold_fingerprint
+        if nel.get("gold_sha1") != gold_fingerprint(str(R.parent / "data" / "nel_gold.jsonl")):
+            out.append("> **UWAGA: wyniki NEL są nieaktualne** – powstały dla innej wersji `data/nel_gold.jsonl`. Uruchom ponownie `python -m src.eval_nel` i `python tools/make_report.py`.\n")
         out.append(f"Wzmianek ocenianych: {nel['n_mentions']} (pominięto nieoznaczonych `?`: {nel['skipped_unannotated']}); model NER w trybie pipeline: `{nel['ner_model']}`.\n")
         out.append("| Tryb/strategia | Accuracy | Acc. (bez NIL) | Recall@1 | Recall@5 | Recall@10 | NIL P | NIL R | NIL F1 | fałszywy QID zamiast NIL |\n|---|---|---|---|---|---|---|---|---|---|")
         for k, r in nel["results"].items():

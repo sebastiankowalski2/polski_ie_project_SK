@@ -203,3 +203,16 @@ def test_linking_metrics():
     rep = linking_report(["Q1", None, "Q3", None], ["Q1", None, "Q9", "Q5"])
     assert rep["accuracy"] == 0.5 and rep["nil"]["tp"] == 1 and rep["wrong_link_instead_of_nil"] == 1
     assert recall_at_k(["Q1", "Q2", None], [["Q1"], ["Q7", "Q2"], []], k=1) == 0.5
+
+
+def test_ner_miss_is_not_counted_as_wrong_link_for_nil():
+    rep = linking_report([None, None, "Q1"], [None, "<NER-MISS>", "<NER-MISS>"])
+    assert rep["wrong_link_instead_of_nil"] == 0 and rep["n_unlinked_nil_mentions"] == 1
+    assert rep["accuracy"] == 1 / 3          # niewykryta wzmianka nadal obniża accuracy end-to-end
+
+
+def test_gold_links_have_valid_qids():
+    import re
+    rows = [json.loads(l) for l in (ROOT / "data/nel_gold.jsonl").read_text(encoding="utf-8").splitlines()]
+    for r in rows:
+        assert r["qid"] is None or re.fullmatch(r"Q[1-9]\d*", r["qid"]), r

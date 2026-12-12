@@ -52,8 +52,8 @@ W [[DATE|2025 roku]] przychody grupy [[ORG|Nowak-Bud]] wzrosły o [[PERCENT|12 p
 
 ## sport
 Klub [[ORG|Cracovia]] pokonał na własnym stadionie [[ORG|Wisłę Płock]] 2:1, a trener pochwalił zawodników po meczu.
-@link Cracovia | NIL
-@link Wisła Płock | aid
+@link Cracovia | Q24074158
+@link Wisła Płock | Q1475269
 
 ## geo
 Rzeka [[LOC|Wisła]] przepływa przez [[LOC|Kraków]] i [[LOC|Warszawę]].
@@ -63,7 +63,7 @@ Rzeka [[LOC|Wisła]] przepływa przez [[LOC|Kraków]] i [[LOC|Warszawę]].
 
 ## ambiguity
 Marka [[ORG|Jaguar]] pokazała w [[LOC|Londynie]] koncepcyjny model samochodu elektrycznego.
-@link Jaguar | NIL
+@link Jaguar | Q21170490
 @link Londyn | Q84
 
 ## ambiguity
@@ -72,7 +72,7 @@ W lesie nad [[LOC|Amazonką]] zaobserwowano jaguara polującego na kapibary.
 
 ## ambiguity
 Zegarki [[ORG|Omega]] cieszą się popularnością wśród kolekcjonerów w [[LOC|Szwajcarii]] i w [[LOC|Niemczech]].
-@link Omega | qid
+@link Omega | Q659224
 @link Szwajcaria | Q39
 @link Niemcy | Q183
 
@@ -220,8 +220,8 @@ Autobus linii 52 zderzył się z samochodem na skrzyżowaniu ulic Długiej i Kr�
 
 ## sport
 [[ORG|Wisła Kraków]] zagra w sobotę z [[ORG|Cracovią]] w derbach miasta, a bilety zostały wyprzedane.
-@link Wisła Kraków | QID
-@link Cracovia | NIL
+@link Wisła Kraków | Q190943
+@link Cracovia | Q24074158
 
 ## sport
 Kibice [[ORG|Wisły]] zebrali [[MONEY|120 tysięcy złotych]] na nowy sztandar klubu.
@@ -262,7 +262,7 @@ Prezydent [[LOC|Gdańska]] spotkał się z mieszkańcami dzielnicy [[LOC|Oliwa]]
 ## business
 Spółka [[ORG|Eko-Wart]] zainwestowała w [[LOC|Zamościu]] [[MONEY|4 miliony złotych]] w nową sortownię odpadów. Uroczyste otwarcie zaplanowano na [[DATE|5 maja 2026 roku]], a pracę znajdzie tam 45 osób.
 @event INVESTMENT | zainwestowała | org=Eko-Wart | amount=4000000 PLN | loc=Zamość
-@link Zamość | QID
+@link Zamość | Q145972
 
 ## science
 Badanie przeprowadzone w [[LOC|Poznaniu]] objęło [[PERCENT|68 procent]] studentów pierwszego roku.

@@ -51,10 +51,14 @@ python -m pytest -q
 | Relacje i zdarzenia (trigger + argumenty) | `src/extraction.py`, `src/eval_ie.py` |
 | CLI, JSON/JSONL/CSV, batch | `src/extract.py`, `extract.py` |
 
+## Notebook (do oddania)
+`Lab4_IE_NER_NEL_SK.ipynb` (generowany przez `python tools/build_notebook.py`) uruchamia wszystkie eksperymenty na żywo i opisuje wyniki. Uruchom: *Run All* (potrzebny internet do Wikidata i do pobrania modeli; ok. kilku minut, Stanza ok. 1 minuty).
+
 ## Status i uczciwe ograniczenia
-* **Uruchomione i zmierzone:** NER (rule, spaCy, spacy+rules), relacje/zdarzenia, 20 testów jednostkowych. Wyniki: `reports/report.md`.
-* **Nieuruchomione w środowisku przygotowania repo (brak sieci/zasobów):** Stanza, Transformers oraz cały eksperyment NEL na Wikidata. Kod jest gotowy; linker jest przetestowany wyłącznie na sfałszowanym API. QID-y w `nel_gold.jsonl` (m.in. Q31487, Q270…) zapisano z pamięci i **trzeba je zweryfikować** (`--verify`); 7 wpisów ma `?`.
-* Wyniki NER są optymistyczne dla reguł (patrz zastrzeżenie w `docs/conclusions.md`); zbiór jest mały.
+* **Zmierzone:** NER (rule, spaCy, spacy+rules, Stanza), relacje/zdarzenia (gold i encje z modeli), 23 testy jednostkowe. Wyniki: `reports/report.md`.
+* **NEL:** wyniki w `reports/nel_eval.json` trzeba przeliczyć po poprawce gold (`python -m src.eval_nel`); raport oznacza nieaktualne wyniki. Zbiór to tylko 31 wzmianek. Przed oddaniem zweryfikuj QID-y: `python -m tools.annotate_links --verify`.
+* **Nie uruchomiono:** model Transformers (opcjonalny w zadaniu).
+* Teksty są syntetyczne, a reguły powstały razem z korpusem – wynik reguł jest optymistyczny (patrz `docs/conclusions.md`); zbiór jest mały.
 * Lematyzacja (potrzebna do argumentów `location` i do zapytań Wikidata) pochodzi ze spaCy i bywa błędna („Słupsko”).
 * Ekstrakcja relacji/zdarzeń: wąski zestaw konstrukcji, poziom zdania, brak koreferencji i dependency parsingu.
 * Zgodnie z zadaniem nie używa się generatywnych modeli językowych do ekstrakcji.
