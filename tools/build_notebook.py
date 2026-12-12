@@ -334,15 +334,26 @@ display(dom.style.format({m: "{:.2f}" for m in dom.columns if m != "liczba tekst
 md("""
 ### 5.5 Czas przetwarzania i zasoby
 
-Pomiar dotyczy przetworzenia zbioru testowego (75 tekstów) na CPU, po załadowaniu modelu. Wartości zależą od sprzętu i obciążenia, więc interpretujemy **rzędy wielkości**, a nie dokładne liczby.
+Pomiar dotyczy przetworzenia zbioru testowego (75 tekstów) na CPU, po załadowaniu modelu. **Każdą metodę mierzymy w osobnym procesie** (`python -m src.compare`), żeby czas ładowania i pamięć nie były zniekształcone przez modele wczytane wcześniej w sesji notebooka. Wartości zależą od sprzętu i obciążenia, więc interpretujemy **rzędy wielkości**, a nie dokładne liczby.
 """)
 
 code('''
+import tempfile
 rows = []
-for m, r in res_test.items():
-    if r.get("available"):
-        rows.append({"model": m, "ładowanie [s]": r["load_seconds"], "przetwarzanie [s]": r["process_seconds"],
-                     "dok./s": r["docs_per_second"], "RSS po załadowaniu [MB]": r["rss_mb_after_load"], "źródło": r["source"]})
+for m in MODELS:
+    with tempfile.TemporaryDirectory() as tmp:
+        out_json = Path(tmp) / "perf.json"
+        subprocess.run([sys.executable, "-m", "src.compare", "--split", "test", "--models", m, "--output", str(out_json)],
+                       capture_output=True, text=True)
+        x = json.loads(out_json.read_text(encoding="utf-8"))["models"][m] if out_json.exists() else {}
+    if x.get("available"):
+        pomiar = "osobny proces"
+    elif res_test[m].get("available"):
+        x, pomiar = res_test[m], "bieżąca sesja/zapisany wynik (nieizolowany)"
+    else:
+        continue
+    rows.append({"model": m, "ładowanie [s]": x["load_seconds"], "przetwarzanie [s]": x["process_seconds"], "dok./s": x["docs_per_second"],
+                 "RSS po załadowaniu [MB]": x["rss_mb_after_load"], "pomiar": pomiar})
 perf = pd.DataFrame(rows).set_index("model")
 display(perf.style.format({"ładowanie [s]": "{:.2f}", "przetwarzanie [s]": "{:.3f}", "dok./s": "{:.1f}", "RSS po załadowaniu [MB]": "{:.0f}"}))
 
@@ -667,13 +678,13 @@ md("""
 
 **4. Granice i typy.** Modele nie zgadzają się ze zbiorem referencyjnym ani między sobą w wielu przypadkach (tabela błędów, pkt 5.3). Najczęstsze błędy: `boundary` (Stanza, spaCy), `type` (spaCy: ORG→PER) oraz `missed` (reguły).
 
-**5. Czy kontekst poprawia NED?** Patrz tabela w pkt 6.2: strategia `context` w porównaniu z `first` i `first_lemma`. Baseline `first` zawodzi głównie na odmienionych formach (bez lematu) i na nazwach wieloznacznych; `first_lemma` pokazuje, ile z tej różnicy wynika z samej lematyzacji, a ile z kontekstu i typu (np. „Cracovia” → miasto Kraków, „Jaguar” → zwierzę, „Omega” → zespół muzyczny); `context` dobiera sens zgodny z typem i tematyką zdania.
+**5. Czy kontekst poprawia NED?** Częściowo. Na wzmiankach gold Accuracy wynosi: `first` 0,258, `first_lemma` 0,839, `context` 0,903 (pkt 6.2). Większość przewagi nad `first` wynika więc z **lematyzacji** (wyszukiwarka nie znajduje odmienionych form, np. „Krakowie”). Kontekst i typ dokładają na tym zbiorze niewiele: poprawiają trzy wzmianki wieloznaczne (Cracovia ×2 → klub zamiast miasta Kraków, Omega → szwajcarska firma zamiast węgierskiego zespołu), ale pogarszają jedną („Berlin” → Berlin w New Hampshire). W pełnym procesie z NER spaCy `first_lemma` i `context` dają ten sam wynik (0,742). Przewagę kontekstu najlepiej widać w pkt 6.1: dla tych samych napisów wybiera inny sens zależnie od zdania (Omega: firma zegarków vs litera alfabetu greckiego; Jaguar: zwierzę vs producent samochodów), czego strategie `first*` nie potrafią. Przy 31 wzmiankach (w tym tylko kilku wieloznacznych) różnicy między `context` a `first_lemma` nie można uznać za statystycznie potwierdzoną.
 
-**6. Kiedy NIL?** Gdy w Wikidata nie ma obiektu (fikcyjne spółki), gdy typ najlepszego kandydata nie zgadza się z typem wzmianki oraz gdy nazwa nie pasuje dokładnie do etykiety/aliasu. Najtrudniejszy przypadek to **inny, istniejący obiekt o tej samej nazwie** (np. „Softlab”) – system go wiąże zamiast zwrócić NIL, co widać w analizie błędów (pkt 6.3).
+**6. Kiedy NIL?** Gdy w Wikidata nie ma obiektu (fikcyjne spółki), gdy typ najlepszego kandydata nie zgadza się z typem wzmianki oraz gdy nazwa nie pasuje dokładnie do etykiety/aliasu. Najtrudniejszy przypadek to **inny, istniejący obiekt o tej samej nazwie** (np. „Softlab”; podobnie fikcyjna „Anna Nowak” z przykładu została powiązana z istniejącym obiektem Q88769) – system go wiąże zamiast zwrócić NIL, co widać w analizie błędów (pkt 6.3). Zbyt ostrożny NIL też się zdarza: dla „Kibice Wisły” (klub) `context` zwrócił NIL z powodu zbyt niskiej pewności.
 
 **7. Wpływ błędów NER na relacje i zdarzenia.** Pkt 7.1: z encjami gold strict F1 zdarzeń jest najwyższy, a przy encjach z modeli spada – najmocniej tam, gdzie NER myli typ lub granice ORG (argument `organization`). Wykrycie samego zdarzenia (trigger) jest odporne na błędy NER, ale argumenty nie. Błędny span w NER uniemożliwia też późniejsze poprawne linkowanie (pkt 6.2, tryb `pipeline`).
 
-**8. Czas i zasoby.** Pkt 5.5: ekstraktor regułowy jest o rzędy wielkości szybszy i lżejszy; spaCy przetwarza setki dokumentów na sekundę przy kilkuset MB RAM; Stanza jest wielokrotnie wolniejsza na CPU i zajmuje około 1 GB.
+**8. Czas i zasoby.** Pkt 5.5: ekstraktor regułowy jest o rzędy wielkości szybszy i lżejszy; spaCy przetwarza od około stu do kilkuset dokumentów na sekundę przy kilkuset MB RAM; Stanza jest o rząd wielkości wolniejsza na CPU (około 1–2 dok./s), zajmuje ponad 1 GB i ładuje się kilkadziesiąt sekund.
 """)
 
 md("""
@@ -711,7 +722,7 @@ md("""
 
 * Najlepszy kompromis jakości i kosztu daje **hybryda**: model ML (Stanza lub spaCy) dla PER/ORG/LOC oraz reguły dla DATE/MONEY/PERCENT, ponieważ modele polskie nie rozpoznają kwot i procentów.
 * Ekstraktor regułowy jest najszybszy i najlżejszy, ma wysoką precyzję i w pełni kontrolowalne zachowanie, ale jego recall zależy od słowników i wzorców.
-* W linkowaniu **kontekst i typ encji wyraźnie poprawiają wybór kandydata** względem pierwszego wyniku, a mechanizm NIL ogranicza liczbę fałszywych dopasowań (tabele w pkt 6.2).
+* W linkowaniu większość poprawy względem naiwnego baseline’u daje **lematyzacja wzmianki**. Kontekst i typ encji poprawiają rozróżnianie nazw wieloznacznych (pkt 6.1) i dają mechanizm NIL, ale przewaga `context` nad `first_lemma` na 31 wzmiankach jest mała (0,903 vs 0,839 na gold, bez różnicy w pełnym procesie) i nie jest statystycznie potwierdzona (tabele w pkt 6.2).
 * Zdarzenia są wykrywane niezawodnie (trigger), natomiast jakość argumentów zależy od jakości NER i lematyzacji.
 
 **Ograniczenia.**

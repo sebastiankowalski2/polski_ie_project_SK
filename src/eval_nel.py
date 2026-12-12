@@ -18,7 +18,8 @@ from .ner import get_ner_many, preload
 
 def gold_fingerprint(path: str = "data/nel_gold.jsonl") -> str:
     """Skrót SHA-1 pliku gold – pozwala wykryć wyniki policzone na starej wersji adnotacji."""
-    return hashlib.sha1(Path(path).read_bytes()).hexdigest()
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n")  # niezależnie od końców linii (Windows/Linux)
+    return hashlib.sha1(data).hexdigest()
 
 
 def load_links(path: str, split: str):

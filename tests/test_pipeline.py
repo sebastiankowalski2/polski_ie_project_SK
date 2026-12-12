@@ -239,3 +239,10 @@ def test_first_lemma_uses_lemma_and_any_type_disables_type_constraint():
     ctx = "Jaguar polował w dżungli na kapibary, to drapieżny ssak."
     res = linker().link("Jaguar", "ANY", ctx)
     assert res.qid == "Q2"                        # bez ograniczenia typu o sensie decyduje kontekst
+
+
+def test_gold_fingerprint_ignores_line_endings(tmp_path):
+    from src.eval_nel import gold_fingerprint
+    a, b = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    a.write_bytes(b'{"x": 1}\n{"y": 2}\n'); b.write_bytes(b'{"x": 1}\r\n{"y": 2}\r\n')
+    assert gold_fingerprint(str(a)) == gold_fingerprint(str(b))

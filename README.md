@@ -52,7 +52,7 @@ python -m pytest -q
 | CLI, JSON/JSONL/CSV, batch | `src/extract.py`, `extract.py` |
 
 ## Notebook (do oddania)
-`Lab4_IE_NER_NEL_SK.ipynb` (generowany przez `python tools/build_notebook.py`) uruchamia wszystkie eksperymenty na żywo i opisuje wyniki. Uruchom: *Run All* (potrzebny internet do Wikidata i do pobrania modeli; ok. kilku minut, Stanza ok. 1 minuty).
+`Lab4_IE_NER_NEL_SK.ipynb` (generowany przez `python tools/build_notebook.py`) uruchamia wszystkie eksperymenty na żywo i opisuje wyniki. Uruchom: *Run All* (potrzebny internet do Wikidata i do pobrania modeli; kilka do kilkunastu minut, głównie przez Stanzę).
 
 ## Status i ograniczenia
 * **Zmierzone:** NER (rule, spaCy, spacy+rules, Stanza), relacje/zdarzenia (encje gold i z modeli), linkowanie na 31 wzmiankach, 25 testów jednostkowych. Wyniki: `reports/report.md` oraz notebook.

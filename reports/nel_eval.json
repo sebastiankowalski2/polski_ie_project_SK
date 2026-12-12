@@ -1,5 +1,5 @@
 {
-  "gold_sha1": "78ef0dee33c66e1f88e2e56d389c50b4b1eb6df7",
+  "gold_sha1": "6f1f3501b864d8940923e9c4d0cc9b5508729d5a",
   "n_mentions": 31,
   "skipped_unannotated": 0,
   "ner_model": "spacy",
@@ -863,8 +863,8 @@
     }
   },
   "api_stats": {
-    "requests": 1,
-    "cache_hits": 338,
+    "requests": 0,
+    "cache_hits": 339,
     "retries": 0,
     "errors": 0
   }
